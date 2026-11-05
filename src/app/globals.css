@@ -3171,3 +3171,19 @@ html[dir="rtl"] body {
     min-width: 3.2rem;
   }
 }
+
+/* Final polish */
+.about-intro + .section + .section {
+  padding-top: 1rem;
+}
+@media (max-width: 640px) {
+  .about-intro .teacher-card-name {
+    display: block;
+  }
+  .about-intro .teacher-card-role {
+    margin-top: 0.25rem;
+  }
+  .hero-note {
+    text-align: start;
+  }
+}
