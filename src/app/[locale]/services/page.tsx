@@ -49,6 +49,7 @@ export default function ServicesPage() {
                   className="direction-arrow"
                   aria-hidden="true"
                 />
+                <span className="sr-only"> {copy("opensTelegram")}</span>
               </a>
             </p>
           </div>
@@ -65,6 +66,7 @@ export default function ServicesPage() {
             >
               <MessageCircle size={18} aria-hidden="true" />
               {copy("talkToAya")}
+              <span className="sr-only"> {copy("opensTelegram")}</span>
             </a>
           </aside>
         </div>

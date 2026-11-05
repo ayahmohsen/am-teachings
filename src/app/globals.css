@@ -546,7 +546,7 @@ summary {
   margin-bottom: 1.6rem;
 }
 .path-number {
-  color: var(--gray-400);
+  color: var(--gray-500);
   font-family: var(--font-mono);
   font-size: 12px;
 }
@@ -3087,5 +3087,87 @@ html[dir="rtl"] body {
     padding-inline-start: 0;
     padding-top: 0.75rem;
     border-top: 1px solid #d8e2f0;
+  }
+}
+
+/* Final layout fixes */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .specialized-course > .specialized-topics {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin: 0;
+    align-self: center;
+  }
+}
+.about-intro .lead {
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--gray-800);
+}
+.about-intro .about-story {
+  font-size: 16px;
+  color: var(--gray-600);
+}
+[dir="rtl"] .about-intro .lead {
+  font-size: 20px;
+}
+.qual-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 901px) {
+  .meet-grid {
+    align-items: center;
+  }
+  .teacher-card {
+    position: static;
+  }
+}
+.review-person {
+  margin-top: 0;
+  padding-top: 0;
+  margin-bottom: 1rem;
+}
+.review-card {
+  justify-content: flex-start;
+}
+.review-quote {
+  margin-top: 0.6rem;
+}
+@media (max-width: 1100px) {
+  .qual-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .about-intro .teacher-card-name {
+    display: none;
+  }
+  .about-intro .teacher-card-role {
+    margin-top: 0;
+  }
+}
+@media (max-width: 360px) {
+  /* Credentials stacked deliberately as label rows */
+  .hero-proof {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  .hero-proof > *,
+  .hero-proof > *:first-child,
+  .hero-proof > *:nth-child(3) {
+    grid-column: auto;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.45rem 0;
+    border-inline-start: 0;
+    border-top: 0;
+  }
+  .hero-proof > * + * {
+    border-top: 1px solid #d8e2f0;
+  }
+  .hero-proof strong {
+    font-size: 18px;
+    min-width: 3.2rem;
   }
 }

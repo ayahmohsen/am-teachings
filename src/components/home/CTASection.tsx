@@ -27,6 +27,7 @@ export default function CTASection() {
               className="direction-arrow"
               aria-hidden="true"
             />
+            <span className="sr-only"> {t("opensTelegram")}</span>
           </a>
           <Link href="/contact" className="text-link">
             {t("emailInstead")}

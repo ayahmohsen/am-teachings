@@ -123,6 +123,7 @@ function TestimonialCard({
 
   return (
     <article className={lead ? "review-card is-lead" : "review-card"}>
+      <ReviewMeta testimonial={testimonial} locale={locale} />
       <Rating
         rating={testimonial.rating}
         label={t("reviewRating", { rating: testimonial.rating })}
@@ -141,7 +142,6 @@ function TestimonialCard({
           <span className="sr-only">: {testimonial.name}</span>
         </button>
       )}
-      <ReviewMeta testimonial={testimonial} locale={locale} />
     </article>
   );
 }

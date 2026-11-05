@@ -55,7 +55,7 @@
       "americanDiploma": "دبلوم أمريكي",
       "americanDiplomaInstitution": "شهادة الثانوية",
       "ieltsScore": "آيلتس 8.0",
-      "ieltsInstitution": "الدرجة الكلية",
+      "ieltsInstitution": "درجتي الشخصية",
       "teachingLicense": "شهادة تدريب TEFL",
       "teachingLicenseInstitution": "Glory Academy · جامعة عين شمس",
       "specialist": "ما أدرّسه",
@@ -412,7 +412,8 @@
     "brandName": "AM Teachings",
     "brandTagline": "دروس الإنجليزية والآيلتس",
     "availableSchedule": "متاح 7 أيام في الأسبوع",
-    "telegram": "تيليجرام"
+    "telegram": "تيليجرام",
+    "opensTelegram": "(يفتح تيليجرام)"
   },
   "ui": {
     "openMainMenu": "فتح القائمة الرئيسية",
@@ -548,7 +549,8 @@
     "cardNote": "الأخطاء مرحّب بها هنا. سأريك التصحيح، وأشرح لك لماذا يصحّ.",
     "speakingLabel": "محادثة",
     "meetRoleShort": "مدرّسة الإنجليزية والآيلتس",
-    "ratingSummary": "تقييم {rating} من 5 من {count} تقييمًا للطلاب"
+    "ratingSummary": "تقييم {rating} من 5 من {count} تقييمًا للطلاب",
+    "opensTelegram": "(يفتح تيليجرام)"
   },
   "meta": {
     "siteTitle": "AM Teachings | دروس الإنجليزية والآيلتس مع آية محسن",

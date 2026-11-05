@@ -50,6 +50,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
               >
                 {t("telegram")} · <bdi>@{CONTACT_INFO.TELEGRAM_DISPLAY}</bdi>
+                <span className="sr-only"> {t("opensTelegram")}</span>
               </a>
               <span>{t("onlineLessons")}</span>
             </div>

@@ -55,7 +55,7 @@
       "americanDiploma": "American Diploma",
       "americanDiplomaInstitution": "High school diploma",
       "ieltsScore": "IELTS 8.0",
-      "ieltsInstitution": "Overall band score",
+      "ieltsInstitution": "My own score",
       "teachingLicense": "TEFL Training Certificate",
       "teachingLicenseInstitution": "Glory Academy · Ain Shams University",
       "specialist": "What I teach",
@@ -412,7 +412,8 @@
     "brandName": "AM Teachings",
     "brandTagline": "English & IELTS lessons",
     "availableSchedule": "Available 7 days a week",
-    "telegram": "Telegram"
+    "telegram": "Telegram",
+    "opensTelegram": "(opens Telegram)"
   },
   "ui": {
     "openMainMenu": "Open main menu",
@@ -570,7 +571,8 @@
     "cardNote": "Mistakes are welcome here. I’ll show you the fix, and explain why it works.",
     "speakingLabel": "Speaking",
     "meetRoleShort": "English & IELTS teacher",
-    "ratingSummary": "Rated {rating} out of 5 from {count} student reviews"
+    "ratingSummary": "Rated {rating} out of 5 from {count} student reviews",
+    "opensTelegram": "(opens Telegram)"
   },
   "meta": {
     "siteTitle": "AM Teachings | English & IELTS lessons with Aya Mohsen",

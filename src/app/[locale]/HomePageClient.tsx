@@ -79,6 +79,7 @@ export default function HomePageClient({ proof }: { proof: HomeProof }) {
                   className="direction-arrow"
                   aria-hidden="true"
                 />
+                <span className="sr-only"> {t("opensTelegram")}</span>
               </a>
               <Link href="/services" className="button button-outline">
                 {t("exploreLessons")}
@@ -241,6 +242,12 @@ export default function HomePageClient({ proof }: { proof: HomeProof }) {
               >
                 <MessageCircle size={18} aria-hidden="true" />
                 {t("talkToAya")}
+                <ArrowRight
+                  size={18}
+                  className="direction-arrow"
+                  aria-hidden="true"
+                />
+                <span className="sr-only"> {t("opensTelegram")}</span>
               </a>
               <Link href="/about" className="text-link">
                 {t("meetAya")}

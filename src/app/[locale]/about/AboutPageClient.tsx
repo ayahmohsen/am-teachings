@@ -27,6 +27,7 @@ function HeroSection() {
             >
               <MessageCircle size={18} aria-hidden="true" />
               {copy("talkToAya")}
+              <span className="sr-only"> {copy("opensTelegram")}</span>
             </a>
             <Link href="/contact" className="text-link">
               {copy("emailInstead")}
@@ -60,11 +61,6 @@ function QualificationsSection() {
       title: t("americanDiploma"),
       detail: t("americanDiplomaInstitution"),
       tag: t("diplomaTag"),
-    },
-    {
-      title: t("specialist"),
-      detail: t("specialistInstitution"),
-      tag: t("focusTag"),
     },
   ];
 
