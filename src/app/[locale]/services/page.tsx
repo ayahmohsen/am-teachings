@@ -213,13 +213,9 @@ export default function ServicesPage() {
             <h2 className="section-title">{t("specialized.title")}</h2>
             <p className="lead">{t("specialized.subtitle")}</p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="specialized-grid">
             {specialized.map((key, i) => (
-              <article
-                key={key}
-                id={key}
-                className="specialized-course rounded-xl border border-gray-200 p-6 flex flex-col"
-              >
+              <article key={key} id={key} className="specialized-course">
                 <p className="path-number">0{i + 1}</p>
                 <h3 className="text-xl font-semibold mt-4 mb-2">
                   {t(`specialized.${key}Title`)}
@@ -227,7 +223,7 @@ export default function ServicesPage() {
                 <p className="text-sm text-gray-600">
                   {t(`specialized.${key}Description`)}
                 </p>
-                <ul className="text-sm text-gray-500 space-y-2 my-5">
+                <ul className="text-sm text-gray-600 space-y-2 my-5">
                   {(t.raw(`specialized.${key}Features`) as string[]).map(
                     (f) => (
                       <li key={f}>{f}</li>

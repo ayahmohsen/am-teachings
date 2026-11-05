@@ -107,7 +107,7 @@ function TestimonialCard({
   const quoteRef = useRef<HTMLQuoteElement>(null);
   // Start with the length heuristic for the server render, then measure the
   // rendered clamp so the expand control matches what is actually cut off.
-  const [isClamped, setIsClamped] = useState(quote.length > 170);
+  const [isClamped, setIsClamped] = useState(!lead && quote.length > 170);
   useEffect(() => {
     const element = quoteRef.current;
     if (!element) return;

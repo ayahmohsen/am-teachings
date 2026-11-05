@@ -22,6 +22,7 @@ export interface HomeProof {
 export default function HomePageClient({ proof }: { proof: HomeProof }) {
   const t = useTranslations("refinement");
   const services = useTranslations("servicesPreview");
+  const locale = useLocale();
   const paths = [
     {
       key: "beginner",
@@ -143,7 +144,14 @@ export default function HomePageClient({ proof }: { proof: HomeProof }) {
               <Link href={path.href} className="learning-path" key={path.key}>
                 <div className="path-top">
                   <span className="path-number">0{i + 1}</span>
-                  <span className="path-level" dir="ltr">
+                  <span
+                    className="path-level"
+                    dir={
+                      path.key === "conversation" && locale === "ar"
+                        ? "rtl"
+                        : "ltr"
+                    }
+                  >
                     {path.key === "conversation"
                       ? t("speakingLabel")
                       : path.level}
@@ -204,11 +212,11 @@ export default function HomePageClient({ proof }: { proof: HomeProof }) {
             <p className="teacher-card-note">{t("cardNote")}</p>
             <p
               className="teacher-card-sign"
-              lang="en"
-              dir="ltr"
+              lang={locale}
+              dir={locale === "ar" ? "rtl" : "ltr"}
               aria-hidden="true"
             >
-              Aya
+              {locale === "ar" ? "آية" : "Aya"}
               <svg viewBox="0 0 120 12" fill="none">
                 <path
                   d="M2 8c30-6 70-7 116-3"
