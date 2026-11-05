@@ -5,7 +5,6 @@ export const approvedTestimonialsQuery = groq`
   *[_type == "testimonial" && approved == true] | order(approvedAt desc) {
     _id,
     name,
-    email,
     profilePicture,
     role,
     score,

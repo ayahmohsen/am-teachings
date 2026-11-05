@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/blog";
-import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
 
 interface BlogPostPageProps {
@@ -190,11 +189,11 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
                     English journey?
                   </p>
                   <div className="flex flex-col gap-3 sm:flex-row">
-                    <Link href="/booking">
-                      <Button>Book a Lesson</Button>
+                    <Link href="/contact" className="button button-primary">
+                      Book a Lesson
                     </Link>
-                    <Link href="/contact">
-                      <Button variant="outline">Ask a Question</Button>
+                    <Link href="/contact" className="button button-outline">
+                      Ask a Question
                     </Link>
                   </div>
                 </div>
@@ -253,10 +252,8 @@ export default async function BlogPostPage(props: BlogPostPageProps) {
       {/* Back to Blog */}
       <section className="section">
         <div className="container text-center">
-          <Link href="/blog">
-            <Button variant="outline" size="lg">
-              ← Back to All Articles
-            </Button>
+          <Link href="/blog" className="button button-outline">
+            ← Back to All Articles
           </Link>
         </div>
       </section>

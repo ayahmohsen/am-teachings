@@ -12,8 +12,8 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-2xl bg-white p-6 shadow-lg ring-1 ring-gray-200 transition-all duration-200",
-          hover && "hover:shadow-xl hover:ring-gray-300",
+          "rounded-2xl bg-white p-6 shadow-none ring-1 ring-gray-200 transition-all duration-200",
+          hover && "hover:shadow-md hover:ring-gray-300",
           className
         )}
         {...props}

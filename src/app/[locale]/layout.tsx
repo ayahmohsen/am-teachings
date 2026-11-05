@@ -1,35 +1,53 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+import { Amiri, Noto_Naskh_Arabic } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 // import SplashOverlay from '@/components/ui/SplashOverlay';
 
+// Arabic typefaces: Amiri for display headings (pairs with the English serif),
+// Noto Naskh Arabic for longer quoted text.
+const arabicDisplay = Amiri({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-arabic-display",
+});
+const arabicText = Noto_Naskh_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-arabic-text",
+});
+
 export const metadata: Metadata = {
-  title: "AM Teachings | English & IELTS Excellence with Aya Mohsen",
+  title: "AM Teachings | English & IELTS lessons with Aya Mohsen",
   description:
-    "Learn General English, Spoken English, and IELTS preparation with Aya Mohsen. American Diploma holder with IELTS 8.0 score and TEFL Training Certification.",
+    "General English, conversation practice and IELTS preparation with Aya Mohsen, an English teacher with an IELTS score of 8.0 and a TEFL training certificate.",
   keywords:
-    "English lessons, IELTS preparation, General English, Spoken English, Aya Mohsen, American Diploma, TEFL Training, English teacher",
+    "English lessons, IELTS preparation, General English, Spoken English, Aya Mohsen, TEFL, English teacher",
   authors: [{ name: "Aya Mohsen" }],
   creator: "AM Teachings",
   publisher: "AM Teachings",
-  metadataBase: new URL(process.env.SITE_URL || "https://amteachings.ayamohsen.com"),
+  metadataBase: new URL(
+    process.env.SITE_URL || "https://amteachings.ayamohsen.com"
+  ),
   openGraph: {
-    title: "AM Teachings | English & IELTS Excellence",
+    title: "AM Teachings | English & IELTS lessons with Aya Mohsen",
     description:
-      "Learn General English, Spoken English, and IELTS preparation with Aya Mohsen. American Diploma holder with IELTS 8.0 score.",
+      "General English, conversation practice and IELTS preparation with Aya Mohsen.",
     url: process.env.SITE_URL || "https://amteachings.ayamohsen.com",
     siteName: "AM Teachings",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "AM Teachings - English & IELTS Excellence",
+        alt: "AM Teachings – English & IELTS lessons with Aya Mohsen",
       },
     ],
     locale: "en_US",
@@ -37,10 +55,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AM Teachings | English & IELTS Excellence with Aya Mohsen",
+    title: "AM Teachings | English & IELTS lessons with Aya Mohsen",
     description:
       "Learn General English, Spoken English, and IELTS preparation with Aya Mohsen.",
-    images: ["/og-image.jpg"],
+    images: ["/opengraph-image"],
   },
 };
 
@@ -61,14 +79,28 @@ export default async function LocaleLayout({
   // Providing all messages to the client
   // side is the easiest way to get started
   const messages = await getMessages();
+  const t = await getTranslations("refinement");
 
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+    <html
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      className={
+        locale === "ar"
+          ? `${arabicDisplay.variable} ${arabicText.variable}`
+          : undefined
+      }
+    >
       <body className="antialiased">
         <NextIntlClientProvider messages={messages}>
           {/* <SplashOverlay /> */}
+          <a className="skip-link" href="#main-content">
+            {t("skipContent")}
+          </a>
           <Navbar />
-          <main className="pt-4">{children}</main>
+          <main id="main-content" tabIndex={-1}>
+            {children}
+          </main>
           <Footer />
         </NextIntlClientProvider>
       </body>

@@ -1,16 +1,15 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { Card, CardContent } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
-import { Star, ChevronDown, ChevronUp, X } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { ArrowRight, ChevronDown, ChevronUp, Star, X } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
+import { metaForLocale, quoted } from "@/lib/quotes";
 
 interface Testimonial {
   _id: string;
   name: string;
-  email: string;
   profilePictureUrl?: string;
   role?: string;
   score?: string;
@@ -21,319 +20,275 @@ interface Testimonial {
   approvedAt?: string;
 }
 
-interface TestimonialCardProps {
+function Avatar({
+  testimonial,
+  size,
+}: {
+  testimonial: Testimonial;
+  size: number;
+}) {
+  return (
+    <span
+      className="review-avatar"
+      style={{ width: size, height: size }}
+      aria-hidden="true"
+    >
+      {testimonial.profilePictureUrl ? (
+        <Image
+          src={testimonial.profilePictureUrl}
+          alt=""
+          fill
+          className="object-cover"
+          sizes={`${size}px`}
+        />
+      ) : (
+        testimonial.name.charAt(0).toUpperCase()
+      )}
+    </span>
+  );
+}
+
+function Rating({ rating, label }: { rating: number; label: string }) {
+  return (
+    <div className="review-rating" role="img" aria-label={label}>
+      {[...Array(5)].map((_, i) => (
+        <Star
+          key={i}
+          size={14}
+          aria-hidden="true"
+          className={i < rating ? "is-filled" : undefined}
+          fill="currentColor"
+        />
+      ))}
+    </div>
+  );
+}
+
+function ReviewMeta({
+  testimonial,
+  locale,
+}: {
   testimonial: Testimonial;
   locale: string;
-  isRTL: boolean;
-  readMoreText: string;
-  onExpand: () => void;
+}) {
+  const role = metaForLocale(testimonial.role, locale);
+  const score = metaForLocale(testimonial.score, locale);
+  return (
+    <div className="review-person">
+      <Avatar testimonial={testimonial} size={40} />
+      <div>
+        <p className="review-name">{testimonial.name}</p>
+        {(role || score) && (
+          <p className="review-role">
+            {role && <bdi>{role}</bdi>}
+            {role && score && " · "}
+            {score && <bdi>{score}</bdi>}
+          </p>
+        )}
+      </div>
+    </div>
+  );
 }
 
 function TestimonialCard({
   testimonial,
   locale,
-  isRTL,
-  readMoreText,
   onExpand,
-}: TestimonialCardProps) {
-  const quote = locale === "ar" ? testimonial.quote_ar : testimonial.quote_en;
-  const isLongQuote = quote.length > 200;
-
-  return (
-    <Card
-      className="group transition-all duration-300 hover:shadow-lg cursor-pointer"
-      onClick={isLongQuote ? onExpand : undefined}
-    >
-      <CardContent className="pt-6">
-        {/* Header: Profile Picture & Name */}
-        <div
-          className={`flex items-center gap-4 mb-4 ${isRTL ? "flex-row-reverse" : ""}`}
-        >
-          <div className="relative w-14 h-14 rounded-full overflow-hidden bg-gray-200 flex-shrink-0 ring-2 ring-gray-100">
-            {testimonial.profilePictureUrl ? (
-              <Image
-                src={testimonial.profilePictureUrl}
-                alt={testimonial.name}
-                fill
-                className="object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-brand text-white font-semibold text-lg">
-                {testimonial.name.charAt(0).toUpperCase()}
-              </div>
-            )}
-          </div>
-          <div className={isRTL ? "text-right" : ""}>
-            <div className="font-semibold text-gray-900">{testimonial.name}</div>
-            {testimonial.role && (
-              <div className="text-sm text-gray-500">{testimonial.role}</div>
-            )}
-          </div>
-        </div>
-
-        {/* Rating Stars */}
-        <div
-          className={`flex gap-0.5 mb-3 ${isRTL ? "flex-row-reverse justify-end" : ""}`}
-        >
-          {[...Array(5)].map((_, i) => (
-            <Star
-              key={i}
-              className={`w-4 h-4 ${
-                i < testimonial.rating
-                  ? "text-yellow-400 fill-yellow-400"
-                  : "text-gray-200 fill-gray-200"
-              }`}
-            />
-          ))}
-        </div>
-
-        {/* Quote */}
-        <blockquote
-          className={`text-gray-600 text-sm leading-relaxed mb-3 line-clamp-4 ${isRTL ? "text-right" : ""}`}
-          dir={isRTL ? "rtl" : "ltr"}
-        >
-          &ldquo;{quote}&rdquo;
-        </blockquote>
-
-        {/* Read More */}
-        {isLongQuote && (
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onExpand();
-            }}
-            className={`text-brand text-sm font-medium hover:underline mb-3 ${
-              isRTL ? "float-right" : ""
-            }`}
-          >
-            {readMoreText}
-          </button>
-        )}
-
-        {isLongQuote && <div className="clear-both" />}
-
-        {/* Score Badge */}
-        {testimonial.score && (
-          <div
-            className={`inline-flex items-center text-xs font-medium text-brand bg-brand/10 px-2.5 py-1 rounded-full ${isRTL ? "float-right" : ""}`}
-          >
-            {testimonial.score}
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
-}
-
-interface ExpandedCardProps {
+}: {
   testimonial: Testimonial;
   locale: string;
-  isRTL: boolean;
-  onClose: () => void;
-}
-
-function ExpandedCard({ testimonial, locale, isRTL, onClose }: ExpandedCardProps) {
+  onExpand: () => void;
+}) {
   const quote = locale === "ar" ? testimonial.quote_ar : testimonial.quote_en;
+  const t = useTranslations("refinement");
+  const tTestimonials = useTranslations("testimonials");
+  const quoteRef = useRef<HTMLQuoteElement>(null);
+  // Start with the length heuristic for the server render, then measure the
+  // rendered clamp so the expand control matches what is actually cut off.
+  const [isClamped, setIsClamped] = useState(quote.length > 170);
+  useEffect(() => {
+    const element = quoteRef.current;
+    if (!element) return;
+    const measure = () =>
+      setIsClamped(element.scrollHeight > element.clientHeight + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [quote]);
 
   return (
-    <>
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/50 z-40 animate-in fade-in duration-200"
-        onClick={onClose}
+    <article className="review-card">
+      <Rating
+        rating={testimonial.rating}
+        label={t("reviewRating", { rating: testimonial.rating })}
       />
-
-      {/* Expanded Card */}
-      <div className="fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-lg md:w-full z-50 animate-in zoom-in-95 fade-in duration-200">
-        <Card className="h-full md:h-auto max-h-[90vh] overflow-auto shadow-2xl">
-          <CardContent className="pt-6 relative">
-            {/* Close Button */}
-            <button
-              onClick={onClose}
-              className={`absolute top-4 ${isRTL ? "left-4" : "right-4"} p-2 rounded-full hover:bg-gray-100 transition-colors`}
-            >
-              <X className="w-5 h-5 text-gray-500" />
-            </button>
-
-            {/* Header: Profile Picture & Name */}
-            <div
-              className={`flex items-center gap-4 mb-4 ${isRTL ? "flex-row-reverse" : ""}`}
-            >
-              <div className="relative w-16 h-16 rounded-full overflow-hidden bg-gray-200 flex-shrink-0 ring-2 ring-gray-100">
-                {testimonial.profilePictureUrl ? (
-                  <Image
-                    src={testimonial.profilePictureUrl}
-                    alt={testimonial.name}
-                    fill
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-brand text-white font-semibold text-xl">
-                    {testimonial.name.charAt(0).toUpperCase()}
-                  </div>
-                )}
-              </div>
-              <div className={isRTL ? "text-right" : ""}>
-                <div className="font-semibold text-gray-900 text-lg">
-                  {testimonial.name}
-                </div>
-                {testimonial.role && (
-                  <div className="text-sm text-gray-500">{testimonial.role}</div>
-                )}
-              </div>
-            </div>
-
-            {/* Rating Stars */}
-            <div
-              className={`flex gap-0.5 mb-4 ${isRTL ? "flex-row-reverse justify-end" : ""}`}
-            >
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className={`w-5 h-5 ${
-                    i < testimonial.rating
-                      ? "text-yellow-400 fill-yellow-400"
-                      : "text-gray-200 fill-gray-200"
-                  }`}
-                />
-              ))}
-            </div>
-
-            {/* Full Quote */}
-            <blockquote
-              className={`text-gray-600 leading-relaxed mb-4 ${isRTL ? "text-right" : ""}`}
-              dir={isRTL ? "rtl" : "ltr"}
-            >
-              &ldquo;{quote}&rdquo;
-            </blockquote>
-
-            {/* Score Badge */}
-            {testimonial.score && (
-              <div
-                className={`inline-flex items-center text-sm font-medium text-brand bg-brand/10 px-3 py-1.5 rounded-full ${isRTL ? "float-right" : ""}`}
-              >
-                {testimonial.score}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-    </>
+      <blockquote ref={quoteRef} className="review-quote">
+        {quoted(quote, locale, testimonial.name)}
+      </blockquote>
+      {isClamped && (
+        <button type="button" onClick={onExpand} className="review-more">
+          {tTestimonials("readMore")}
+          <span className="sr-only">: {testimonial.name}</span>
+        </button>
+      )}
+      <ReviewMeta testimonial={testimonial} locale={locale} />
+    </article>
   );
 }
 
-interface TestimonialsGridProps {
-  testimonials: Testimonial[];
+function ExpandedCard({
+  testimonial,
+  locale,
+  onClose,
+}: {
+  testimonial: Testimonial;
   locale: string;
-  initialCount?: number;
+  onClose: () => void;
+}) {
+  const quote = locale === "ar" ? testimonial.quote_ar : testimonial.quote_en;
+  const t = useTranslations("refinement");
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current;
+    const previousOverflow = document.body.style.overflow;
+    element?.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      element?.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      className="review-dialog"
+      aria-label={testimonial.name}
+      onCancel={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="review-dialog-body">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={t("closeReview")}
+          autoFocus
+          className="review-close"
+        >
+          <X size={20} aria-hidden="true" />
+        </button>
+        <Rating
+          rating={testimonial.rating}
+          label={t("reviewRating", { rating: testimonial.rating })}
+        />
+        <blockquote className="review-quote is-full">
+          {quoted(quote, locale, testimonial.name)}
+        </blockquote>
+        <ReviewMeta testimonial={testimonial} locale={locale} />
+      </div>
+    </dialog>
+  );
 }
 
 export default function TestimonialsGrid({
   testimonials,
   locale,
   initialCount = 3,
-}: TestimonialsGridProps) {
+}: {
+  testimonials: Testimonial[];
+  locale: string;
+  initialCount?: number;
+}) {
   const t = useTranslations("testimonials");
+  const copy = useTranslations("refinement");
   const [visibleCount, setVisibleCount] = useState(initialCount);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const isRTL = locale === "ar";
   const displayedTestimonials = testimonials.slice(0, visibleCount);
   const hasMore = visibleCount < testimonials.length;
   const remainingCount = testimonials.length - visibleCount;
   const expandedTestimonial = testimonials.find((t) => t._id === expandedId);
-
-  const handleLoadMore = () => {
-    const nextCount = Math.min(visibleCount + 3, testimonials.length);
-    setVisibleCount(nextCount);
-  };
+  const shown = Math.min(visibleCount, testimonials.length);
 
   const handleCollapse = () => {
     setVisibleCount(initialCount);
-    containerRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    containerRef.current?.scrollIntoView({ block: "start" });
   };
 
   if (testimonials.length === 0) {
     return (
-      <div className="text-center py-12">
-        <p className="text-gray-500 text-lg">{t("noTestimonials")}</p>
+      <div className="reviews-empty">
+        <p>{t("noTestimonials")}</p>
+        <Link href="/testimonials" className="button button-outline">
+          {t("shareYourStory")}
+        </Link>
       </div>
     );
   }
 
   return (
     <>
-      <div ref={containerRef} className="space-y-8">
-        {/* Testimonials Grid */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div ref={containerRef}>
+        <div className="review-grid">
           {displayedTestimonials.map((testimonial) => (
             <TestimonialCard
               key={testimonial._id}
               testimonial={testimonial}
               locale={locale}
-              isRTL={isRTL}
-              readMoreText={t("readMore")}
               onExpand={() => setExpandedId(testimonial._id)}
             />
           ))}
         </div>
 
-        {/* Load More / Collapse Controls */}
-        {testimonials.length > initialCount && (
-          <div className="flex flex-col items-center gap-3 pt-4">
-            {hasMore ? (
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={handleLoadMore}
-                className="gap-2 px-8 transition-all duration-200 hover:gap-3"
-              >
-                {t("viewMore")}
-                <span className="text-gray-400 font-normal">
-                  ({remainingCount})
-                </span>
-                <ChevronDown className="w-4 h-4" />
-              </Button>
-            ) : (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleCollapse}
-                className="gap-2 text-gray-500 hover:text-gray-700"
-              >
-                {t("showLess")}
-                <ChevronUp className="w-4 h-4" />
-              </Button>
-            )}
-
-            {/* Progress indicator */}
-            <div className="flex items-center gap-2 text-sm text-gray-400">
-              <span>
-                {visibleCount} / {testimonials.length}
-              </span>
-              <div className="w-24 h-1.5 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-brand rounded-full transition-all duration-300"
-                  style={{
-                    width: `${(visibleCount / testimonials.length) * 100}%`,
-                  }}
-                />
-              </div>
-            </div>
+        <div className="review-controls">
+          <p className="review-progress" aria-live="polite">
+            {copy("reviewsShown", { shown, total: testimonials.length })}
+          </p>
+          <div className="review-actions">
+            {testimonials.length > initialCount &&
+              (hasMore ? (
+                <button
+                  type="button"
+                  className="button button-outline"
+                  onClick={() =>
+                    setVisibleCount((count) =>
+                      Math.min(count + 3, testimonials.length)
+                    )
+                  }
+                >
+                  {copy("moreReviews", { count: Math.min(3, remainingCount) })}
+                  <ChevronDown size={16} aria-hidden="true" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="button button-outline"
+                  onClick={handleCollapse}
+                >
+                  {t("showLess")}
+                  <ChevronUp size={16} aria-hidden="true" />
+                </button>
+              ))}
+            <Link href="/testimonials" className="text-link">
+              {t("shareYourStory")}
+              <ArrowRight
+                size={16}
+                className="direction-arrow"
+                aria-hidden="true"
+              />
+            </Link>
           </div>
-        )}
+        </div>
       </div>
 
-      {/* Expanded Modal */}
       {expandedTestimonial && (
         <ExpandedCard
           testimonial={expandedTestimonial}
           locale={locale}
-          isRTL={isRTL}
           onClose={() => setExpandedId(null)}
         />
       )}

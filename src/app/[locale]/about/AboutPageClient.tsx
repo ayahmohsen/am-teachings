@@ -19,6 +19,7 @@ import { createWhatsAppUrl, WHATSAPP_MESSAGES } from "@/lib/constants";
 
 function HeroSection() {
   const t = useTranslations("about");
+  const copy = useTranslations("refinement");
 
   const handleWhatsAppContact = () => {
     window.open(createWhatsAppUrl(WHATSAPP_MESSAGES.ABOUT_INQUIRY), "_blank");
@@ -42,16 +43,10 @@ function HeroSection() {
                 onClick={handleWhatsAppContact}
               >
                 <MessageCircle className="h-5 w-5" />
-                <span>Telegram Me</span>
+                <span>{copy("talkToAya")}</span>
               </Button>
-              <Link href="/contact">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="w-full sm:w-auto"
-                >
-                  Email Contact
-                </Button>
+              <Link href="/contact" className="button button-outline">
+                {copy("emailInstead")}
               </Link>
             </div>
           </div>
@@ -63,13 +58,13 @@ function HeroSection() {
                 </div>
                 <div className="space-y-2">
                   <h3 className="text-2xl font-semibold text-gray-900">
-                    Aya Mohsen
+                    {copy("byline")}
                   </h3>
                   <p className="text-gray-600 font-medium">
-                    American Diploma Holder
+                    {t("qualifications.americanDiploma")}
                   </p>
                   <p className="text-sm text-gray-500">
-                    IELTS 8.0 • English Teacher
+                    {t("qualifications.ieltsScore")}
                   </p>
                 </div>
               </div>
@@ -279,23 +274,11 @@ function PhilosophySection() {
               {tPhilosophy("ctaDescription")}
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-              <Link href="/booking">
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  className="w-full sm:w-auto bg-white text-brand hover:bg-gray-50"
-                >
-                  {tPhilosophy("ctaButton1")}
-                </Button>
+              <Link href="/contact" className="button button-primary">
+                {tPhilosophy("ctaButton1")}
               </Link>
-              <Link href="/contact">
-                <Button
-                  size="lg"
-                  variant="ghost"
-                  className="w-full sm:w-auto text-white border-white hover:bg-white/10"
-                >
-                  {tPhilosophy("ctaButton2")}
-                </Button>
+              <Link href="/contact" className="button button-outline">
+                {tPhilosophy("ctaButton2")}
               </Link>
             </div>
           </div>
@@ -315,23 +298,11 @@ function CTASection() {
           <h2 className="text-3xl font-bold sm:text-4xl">{tCta("title")}</h2>
           <p className="text-xl text-blue-100">{tCta("subtitle")}</p>
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-            <Link href="/booking">
-              <Button
-                size="lg"
-                variant="secondary"
-                className="w-full sm:w-auto bg-white text-brand hover:bg-gray-50"
-              >
-                {tCta("bookButton")}
-              </Button>
+            <Link href="/contact" className="button button-primary">
+              {tCta("bookButton")}
             </Link>
-            <Link href="/contact">
-              <Button
-                size="lg"
-                variant="ghost"
-                className="w-full sm:w-auto text-white border-white hover:bg-white/10"
-              >
-                {tCta("contactButton")}
-              </Button>
+            <Link href="/contact" className="button button-outline">
+              {tCta("contactButton")}
             </Link>
           </div>
         </div>

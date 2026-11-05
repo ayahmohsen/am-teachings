@@ -1,94 +1,67 @@
 import type { Metadata } from "next";
-import HomePageClient from "./HomePageClient";
+import HomePageClient, { type HomeProof } from "./HomePageClient";
 import TestimonialsSection from "@/components/testimonials/TestimonialsSection";
 import CTASection from "@/components/home/CTASection";
+import { client } from "@/lib/sanity/client";
+import { CONTACT_INFO } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "AM Teachings | English & IELTS Excellence with Aya Mohsen",
+  title: "English lessons & IELTS preparation with Aya Mohsen | AM Teachings",
   description:
-    "Learn General English, Spoken English, and IELTS preparation with Aya Mohsen. American Diploma holder with IELTS 8.0 score and TEFL Training Certification.",
-  keywords:
-    "English lessons, IELTS preparation, General English, Spoken English, Aya Mohsen, American Diploma, TEFL Training, English teacher",
-  openGraph: {
-    title: "AM Teachings | English & IELTS Excellence with Aya Mohsen",
-    description:
-      "Learn General English, Spoken English, and IELTS preparation with Aya Mohsen. American Diploma holder with IELTS 8.0 score.",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "AM Teachings - English & IELTS Excellence",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "AM Teachings | English & IELTS Excellence with Aya Mohsen",
-    description:
-      "Learn General English, Spoken English, and IELTS preparation with Aya Mohsen.",
-    images: ["/og-image.jpg"],
-  },
+    "Build confidence in English with Aya Mohsen. Explore General English, conversation practice and IELTS preparation, with lessons shaped around your goals.",
 };
 
-export default function Home() {
+export default async function Home() {
+  const reviews = await client.fetch<
+    { name: string; quote_en: string; quote_ar: string; rating: number }[]
+  >(
+    '*[_type == "testimonial" && approved == true] | order(approvedAt desc) {name, quote_en, quote_ar, rating}',
+    {},
+    { next: { revalidate: 60 } }
+  );
+  const ratings = reviews
+    .map((r) => r.rating)
+    .filter((r) => Number.isFinite(r) && r >= 1 && r <= 5);
+  const proof: HomeProof = {
+    count: reviews.length,
+    average: ratings.length
+      ? ratings.reduce((a, b) => a + b, 0) / ratings.length
+      : null,
+    // Prefer a concise five-star review so the hero excerpt reads in full.
+    featured:
+      reviews.find(
+        (r) =>
+          r.quote_en &&
+          r.quote_ar &&
+          r.rating === 5 &&
+          r.quote_en.length >= 60 &&
+          r.quote_en.length <= 170
+      ) ??
+      reviews.find((r) => r.quote_en && r.quote_ar) ??
+      null,
+  };
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     name: "AM Teachings",
-    description:
-      "General English, Spoken English, and IELTS preparation with Aya Mohsen",
     url: process.env.SITE_URL || "https://amteachings.ayamohsen.com",
-    logo: `${process.env.SITE_URL || "https://amteachings.ayamohsen.com"}/logo.png`,
+    description: "English lessons and IELTS preparation with Aya Mohsen",
+    email: CONTACT_INFO.EMAIL,
     founder: {
       "@type": "Person",
       name: "Aya Mohsen",
-      jobTitle: "English Teacher & Teaching Specialist",
-      description:
-        "American Diploma holder with IELTS 8.0 score and TEFL Training Certification",
-    },
-    offers: [
-      {
-        "@type": "Service",
-        name: "English Lessons",
-        description: "Personalized English lessons for all levels",
-        provider: {
-          "@type": "Person",
-          name: "Aya Mohsen",
-        },
-      },
-      {
-        "@type": "Service",
-        name: "IELTS Preparation",
-        description: "Comprehensive IELTS preparation with 95% success rate",
-        provider: {
-          "@type": "Person",
-          name: "Aya Mohsen",
-        },
-      },
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5",
-      ratingCount: "500",
-      bestRating: "5",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+1-XXX-XXX-XXXX",
-      contactType: "customer service",
-      email: "aya@amteachings.com",
+      jobTitle: "English teacher",
     },
   };
-
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
       />
-      <HomePageClient />
+      <HomePageClient proof={proof} />
       <TestimonialsSection />
       <CTASection />
     </>

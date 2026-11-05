@@ -5,7 +5,6 @@ import TestimonialsGrid from "./TestimonialsGrid";
 interface SanityTestimonial {
   _id: string;
   name: string;
-  email: string;
   profilePicture?: {
     asset: {
       _ref: string;
@@ -39,7 +38,6 @@ export default async function TestimonialsList({
   const transformedTestimonials = testimonials.map((t) => ({
     _id: t._id,
     name: t.name,
-    email: t.email,
     profilePictureUrl: t.profilePicture
       ? urlFor(t.profilePicture).width(64).height(64).url()
       : undefined,

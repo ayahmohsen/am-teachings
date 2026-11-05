@@ -9,6 +9,7 @@ import Image from "next/image";
 
 export default function TestimonialForm() {
   const t = useTranslations("testimonialForm");
+  const copy = useTranslations("refinement");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -119,7 +120,7 @@ export default function TestimonialForm() {
   return (
     <Card className="max-w-2xl mx-auto">
       <CardContent className="pt-6">
-        <h2 className="text-2xl font-bold mb-6 text-center">{t("title")}</h2>
+        <h1 className="text-2xl font-bold mb-6 text-center">{t("title")}</h1>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Name */}
@@ -173,29 +174,32 @@ export default function TestimonialForm() {
               <div className="relative w-32 h-32 rounded-lg overflow-hidden border-2 border-gray-200">
                 <Image
                   src={previewUrl}
-                  alt="Profile preview"
+                  alt={copy("profilePreview")}
                   fill
                   className="object-cover"
                 />
                 <button
                   type="button"
                   onClick={removeImage}
+                  aria-label={copy("removePhoto")}
                   className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             ) : (
-              <label className="flex items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-brand transition-colors">
+              <label className="flex items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer focus-within:outline-2 focus-within:outline-brand hover:border-brand transition-colors">
                 <div className="text-center">
                   <Upload className="w-8 h-8 mx-auto text-gray-400 mb-2" />
-                  <span className="text-sm text-gray-600">Click to upload</span>
+                  <span className="text-sm text-gray-600">
+                    {copy("uploadPhoto")}
+                  </span>
                 </div>
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/jpg"
                   onChange={handleImageChange}
-                  className="hidden"
+                  className="sr-only"
                 />
               </label>
             )}
@@ -215,7 +219,7 @@ export default function TestimonialForm() {
               name="role"
               value={formData.role}
               onChange={handleInputChange}
-              placeholder="e.g., IELTS Student"
+              placeholder={copy("roleExample")}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent"
             />
           </div>
@@ -234,7 +238,7 @@ export default function TestimonialForm() {
               name="score"
               value={formData.score}
               onChange={handleInputChange}
-              placeholder="e.g., Band 7.5"
+              placeholder={copy("scoreExample")}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent"
             />
           </div>
@@ -250,7 +254,9 @@ export default function TestimonialForm() {
                   key={star}
                   type="button"
                   onClick={() => handleRatingChange(star)}
-                  className="transition-transform hover:scale-110"
+                  aria-label={copy("reviewRating", { rating: star })}
+                  aria-pressed={star === formData.rating}
+                  className="p-1.5 transition-transform hover:scale-110"
                 >
                   <Star
                     className={`w-8 h-8 ${

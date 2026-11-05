@@ -7,9 +7,12 @@ import { CONTACT_INFO, createWhatsAppUrl } from "@/lib/constants";
 const contactSchema = z.object({
   name: z
     .string()
-    .min(1, "Name is required")
+    .min(2, "Name must be at least 2 characters")
     .max(100, "Name is too long")
-    .regex(/^[a-zA-Z\s]+$/, "Name can only contain letters and spaces"),
+    .regex(
+      /^[\p{L}\p{M}\s'’.-]+$/u,
+      "Name can only contain letters and spaces"
+    ),
   email: z
     .string()
     .email("Invalid email address")

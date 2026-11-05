@@ -60,7 +60,7 @@ function ContactForm() {
       newErrors.name = tContact("form.validation.nameMinLength");
     } else if (formData.name.trim().length > 100) {
       newErrors.name = tContact("form.validation.nameMaxLength");
-    } else if (!/^[a-zA-Z\s]+$/.test(formData.name.trim())) {
+    } else if (!/^[\p{L}\p{M}\s'’.-]+$/u.test(formData.name.trim())) {
       newErrors.name = tContact("form.validation.nameInvalid");
     }
 
@@ -188,15 +188,18 @@ function ContactForm() {
         <p className="text-gray-600">{tContact("sendMessageDescription")}</p>
       </CardHeader>
       <CardContent className="p-6">
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form noValidate onSubmit={handleSubmit} className="space-y-6">
           {submitStatus === "success" && (
-            <div className="p-4 bg-green-50 border border-green-200 rounded-lg flex items-start space-x-3">
-              <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+            <div
+              role="status"
+              className="p-4 bg-green-50 border border-green-200 rounded-lg flex items-start space-x-3"
+            >
+              <CheckCircle className="h-5 w-5 text-brand mt-0.5" />
               <div>
                 <p className="text-green-800 font-medium">
                   {tContact("form.successTitle")}
                 </p>
-                <p className="text-green-700 text-sm">
+                <p className="text-brand text-sm">
                   {tContact("form.successMessage")}
                 </p>
               </div>
@@ -204,11 +207,14 @@ function ContactForm() {
           )}
 
           {submitStatus === "error" && (
-            <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-start space-x-3">
+            <div
+              role="alert"
+              className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-start space-x-3"
+            >
               <AlertCircle className="h-5 w-5 text-red-600 mt-0.5" />
               <div>
                 <p className="text-red-800 font-medium">
-                  Error sending message
+                  {tContact("form.errorTitle")}
                 </p>
                 <p className="text-red-700 text-sm">
                   {errors.general || tContact("form.errorMessage")}
@@ -228,7 +234,11 @@ function ContactForm() {
               <Input
                 type="text"
                 id="name"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "name-error" : undefined}
                 name="name"
+                autoComplete="name"
+                required
                 value={formData.name}
                 onChange={handleChange}
                 className={`w-full ${
@@ -240,7 +250,10 @@ function ContactForm() {
                 maxLength={100}
               />
               {errors.name && (
-                <p className="mt-1 text-sm text-red-600 flex items-center space-x-1">
+                <p
+                  id="name-error"
+                  className="mt-1 text-sm text-red-600 flex items-center space-x-1"
+                >
                   <AlertCircle className="h-3 w-3" />
                   <span>{errors.name}</span>
                 </p>
@@ -257,7 +270,11 @@ function ContactForm() {
               <Input
                 type="email"
                 id="email"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "email-error" : undefined}
                 name="email"
+                autoComplete="email"
+                required
                 value={formData.email}
                 onChange={handleChange}
                 className={`w-full ${
@@ -269,7 +286,10 @@ function ContactForm() {
                 maxLength={255}
               />
               {errors.email && (
-                <p className="mt-1 text-sm text-red-600 flex items-center space-x-1">
+                <p
+                  id="email-error"
+                  className="mt-1 text-sm text-red-600 flex items-center space-x-1"
+                >
                   <AlertCircle className="h-3 w-3" />
                   <span>{errors.email}</span>
                 </p>
@@ -286,7 +306,10 @@ function ContactForm() {
               <Input
                 type="tel"
                 id="phone"
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? "phone-error" : undefined}
                 name="phone"
+                autoComplete="tel"
                 value={formData.phone}
                 onChange={handleChange}
                 className={`w-full ${
@@ -297,7 +320,10 @@ function ContactForm() {
                 placeholder={tContact("form.phonePlaceholder")}
               />
               {errors.phone && (
-                <p className="mt-1 text-sm text-red-600 flex items-center space-x-1">
+                <p
+                  id="phone-error"
+                  className="mt-1 text-sm text-red-600 flex items-center space-x-1"
+                >
                   <AlertCircle className="h-3 w-3" />
                   <span>{errors.phone}</span>
                 </p>
@@ -314,6 +340,10 @@ function ContactForm() {
               <Input
                 type="text"
                 id="telegram"
+                aria-invalid={Boolean(errors.telegram)}
+                aria-describedby={
+                  errors.telegram ? "telegram-error" : undefined
+                }
                 name="telegram"
                 value={formData.telegram}
                 onChange={handleChange}
@@ -325,7 +355,10 @@ function ContactForm() {
                 placeholder={tContact("form.telegramPlaceholder")}
               />
               {errors.telegram && (
-                <p className="mt-1 text-sm text-red-600 flex items-center space-x-1">
+                <p
+                  id="telegram-error"
+                  className="mt-1 text-sm text-red-600 flex items-center space-x-1"
+                >
                   <AlertCircle className="h-3 w-3" />
                   <span>{errors.telegram}</span>
                 </p>
@@ -372,7 +405,10 @@ function ContactForm() {
             </Label>
             <Textarea
               id="message"
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? "message-error" : undefined}
               name="message"
+              required
               value={formData.message}
               onChange={handleChange}
               rows={5}
@@ -386,7 +422,10 @@ function ContactForm() {
             />
             <div className="flex justify-between items-center mt-1">
               {errors.message ? (
-                <p className="text-sm text-red-600 flex items-center space-x-1">
+                <p
+                  id="message-error"
+                  className="text-sm text-red-600 flex items-center space-x-1"
+                >
                   <AlertCircle className="h-3 w-3" />
                   <span>{errors.message}</span>
                 </p>
@@ -438,27 +477,27 @@ function ContactMethods() {
       </div>
 
       {/* WhatsApp Contact - Primary Method */}
-      <Card className="border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 shadow-lg">
+      <Card className="border-gray-200 bg-brand-light">
         <CardContent className="pt-6">
           <div className="flex items-center space-x-4 mb-4">
-            <div className="flex-shrink-0 w-14 h-14 bg-green-600 text-white rounded-xl flex items-center justify-center shadow-lg">
+            <div className="flex-shrink-0 w-14 h-14 bg-brand text-white rounded-xl flex items-center justify-center shadow-lg">
               <MessageCircle className="h-7 w-7" />
             </div>
             <div>
               <h3 className="font-bold text-gray-900 text-lg">
                 {tContact("methods.whatsappTitle")}
               </h3>
-              <p className="text-green-700 font-medium">
+              <p className="text-brand font-medium">
                 {tContact("methods.whatsappSubtitle")}
               </p>
-              <p className="text-sm text-green-600">
+              <p className="text-sm text-brand">
                 {tContact("methods.whatsappDescription")}
               </p>
             </div>
           </div>
           <Button
             onClick={handleWhatsAppContact}
-            className="w-full bg-green-600 hover:bg-green-700 flex items-center justify-center space-x-2 text-lg py-3"
+            className="w-full bg-brand hover:bg-brand-dark flex items-center justify-center space-x-2 text-lg py-3"
           >
             <MessageCircle className="h-5 w-5" />
             <span>{tContact("methods.whatsappButton")}</span>
@@ -566,7 +605,7 @@ export default function ContactPageClient() {
                   );
                 }}
                 size="lg"
-                className="bg-green-600 hover:bg-green-700 flex items-center space-x-2"
+                className="bg-brand hover:bg-brand-dark flex items-center space-x-2"
               >
                 <MessageCircle className="h-5 w-5" />
                 <span>{tContact("whatsappUrgent")}</span>

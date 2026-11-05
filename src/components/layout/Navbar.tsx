@@ -1,164 +1,113 @@
 "use client";
-
-import React, { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
-import { Button } from "@/components/ui/Button";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
-import { Menu, X, MessageCircle } from "lucide-react";
-import { createWhatsAppUrl, WHATSAPP_MESSAGES } from "@/lib/constants";
+import { Menu, X, ArrowRight } from "lucide-react";
 
 export default function Navbar() {
   const t = useTranslations("navigation");
-  const tFooter = useTranslations("footer");
-  const tUi = useTranslations("ui");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const brand = useTranslations("footer");
+  const copy = useTranslations("refinement");
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-
-  const navigation = [
-    { name: t("home"), href: "/" as const },
-    { name: t("about"), href: "/about" as const },
-    { name: t("services"), href: "/services" as const },
-    { name: t("blog"), href: "/blog" as const },
-    { name: t("contact"), href: "/contact" as const },
-  ];
-
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const links = ["home", "about", "services", "blog", "contact"] as const;
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const isActive = (href: string) => {
-    return pathname === href;
-  };
-
-  const handleWhatsAppContact = () => {
-    window.open(createWhatsAppUrl(WHATSAPP_MESSAGES.GENERAL_INQUIRY), "_blank");
-  };
-
+    const outside = (event: PointerEvent) => {
+      if (
+        !menu.current?.contains(event.target as Node) &&
+        !menuButton.current?.contains(event.target as Node)
+      )
+        setOpen(false);
+    };
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, [open]);
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200"
-          : "bg-white/70 backdrop-blur-sm"
-      }`}
-    >
-      <nav className="container flex items-center justify-between py-4">
-        {/* Logo */}
-        <Link href="/" className="flex items-center space-x-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white font-bold text-lg">
+    <header className="site-header">
+      <nav className="container site-nav" aria-label={brand("navigation")}>
+        <Link href="/" className="brand-link" aria-label="AM Teachings">
+          <span className="monogram" aria-hidden="true">
             AM
-          </div>
-          <div className="hidden sm:block">
-            <span className="text-xl font-bold text-gray-900">
-              {tFooter("brandName")}
-            </span>
-            <p className="text-sm text-gray-500 -mt-1">
-              {tFooter("brandTagline")}
-            </p>
-          </div>
+          </span>
+          <span>
+            <span className="brand-name">{brand("brandName")}</span>
+            <span className="brand-tagline block">{brand("brandTagline")}</span>
+          </span>
         </Link>
-
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center space-x-8">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={`text-sm font-medium transition-colors duration-200 ${
-                isActive(item.href)
-                  ? "text-brand"
-                  : "text-gray-600 hover:text-brand"
-              }`}
-            >
-              {item.name}
-            </Link>
-          ))}
+        <div className="desktop-links">
+          {links.map((key) => {
+            const href = key === "home" ? "/" : (`/${key}` as const);
+            const active =
+              pathname === href ||
+              (href !== "/" && pathname.startsWith(`${href}/`));
+            return (
+              <Link
+                key={key}
+                href={href}
+                className="nav-link"
+                aria-current={active ? "page" : undefined}
+              >
+                {t(key)}
+              </Link>
+            );
+          })}
         </div>
-
-        {/* Contact Buttons & Language Switcher */}
-        <div className="flex items-center space-x-4">
+        <div className="nav-tools">
           <LanguageSwitcher />
-          <div className="hidden sm:flex items-center space-x-3">
-            <Link href="/contact">
-              <Button size="sm">{t("contact")}</Button>
-            </Link>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleWhatsAppContact}
-              className="flex items-center space-x-2"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span>{tUi("whatsapp")}</span>
-            </Button>
-          </div>
-
-          {/* Mobile menu button */}
+          <Link href="/contact" className="button button-primary nav-contact">
+            {t("contact")}
+            <ArrowRight
+              size={14}
+              className="direction-arrow"
+              aria-hidden="true"
+            />
+          </Link>
           <button
+            ref={menuButton}
             type="button"
-            className="lg:hidden rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-500 cursor-pointer"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-expanded="false"
+            className="menu-toggle"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? copy("closeMenu") : copy("openMenu")}
           >
-            <span className="sr-only">{tUi("openMainMenu")}</span>
-            {mobileMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
-
-      {/* Mobile Navigation */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden">
-          <div className="border-t border-gray-200 bg-white px-4 pb-6 pt-4 shadow-lg">
-            <div className="space-y-1">
-              {navigation.map((item) => (
+      {open && (
+        <div id="mobile-navigation" ref={menu} className="mobile-nav">
+          <nav aria-label={brand("navigation")}>
+            {links.map((key) => {
+              const href = key === "home" ? "/" : (`/${key}` as const);
+              const active =
+                pathname === href ||
+                (href !== "/" && pathname.startsWith(`${href}/`));
+              return (
                 <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`block rounded-lg px-3 py-3 text-base font-medium transition-colors duration-200 ${
-                    isActive(item.href)
-                      ? "bg-brand-light text-brand"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-brand"
-                  }`}
-                  onClick={() => setMobileMenuOpen(false)}
+                  href={href}
+                  key={key}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setOpen(false)}
                 >
-                  {item.name}
+                  {t(key)}
                 </Link>
-              ))}
-            </div>
-            <div className="mt-6 pt-4 border-t border-gray-200 space-y-3">
-              <div className="mb-4">
-                <LanguageSwitcher />
-              </div>
-              <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-                <Button className="w-full justify-center">
-                  {t("contact")}
-                </Button>
-              </Link>
-              <Button
-                variant="outline"
-                className="w-full justify-center flex items-center space-x-2"
-                onClick={() => {
-                  handleWhatsAppContact();
-                  setMobileMenuOpen(false);
-                }}
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>{tUi("whatsapp")}</span>
-              </Button>
-            </div>
-          </div>
+              );
+            })}
+          </nav>
         </div>
       )}
     </header>

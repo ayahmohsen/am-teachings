@@ -1,172 +1,367 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { Button } from "@/components/ui/Button";
-import { Card, CardContent } from "@/components/ui/Card";
 import {
-  MessageCircle,
-  Sprout,
-  Rocket,
-  Target,
-  Trophy,
   ArrowRight,
+  Check,
+  MessageCircle,
+  PenLine,
+  Star,
+  X,
 } from "lucide-react";
-import { createWhatsAppUrl, WHATSAPP_MESSAGES } from "@/lib/constants";
+import { createTelegramUrl, TELEGRAM_MESSAGES } from "@/lib/constants";
+import { cleanQuote } from "@/lib/quotes";
 
-function HeroSection() {
-  const t = useTranslations("hero");
-  const tCommon = useTranslations("common");
-  const tStats = useTranslations("stats");
-
-  const handleWhatsAppContact = () => {
-    window.open(createWhatsAppUrl(WHATSAPP_MESSAGES.HERO_CTA), "_blank");
-  };
-
-  return (
-    <section className="section bg-gradient-to-br from-brand-light to-white">
-      <div className="container">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
-                {t("title")} <span className="text-brand">{t("subtitle")}</span>
-              </h1>
-              <p className="lead max-w-2xl">{t("description")}</p>
-            </div>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Button
-                size="lg"
-                className="w-full sm:w-auto flex items-center space-x-2"
-                onClick={handleWhatsAppContact}
-              >
-                <MessageCircle className="h-5 w-5" />
-                <span>{tCommon("whatsapp")}</span>
-              </Button>
-              <Link href="/services">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="w-full sm:w-auto flex items-center gap-2"
-                >
-                  {t("cta2")}
-                  <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-                </Button>
-              </Link>
-            </div>
-            <div className="flex items-center gap-8 pt-4">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-brand">
-                  {tStats("studentsCount")}
-                </div>
-                <div className="text-sm text-gray-600">
-                  {tStats("studentsTitle")}
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-brand">
-                  {tStats("successCount")}
-                </div>
-                <div className="text-sm text-gray-600">
-                  {tStats("successTitle")}
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-brand">
-                  {tStats("ratingCount")}
-                </div>
-                <div className="text-sm text-gray-600">
-                  {tStats("ratingTitle")}
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="aspect-[4/3] w-full rounded-3xl bg-gradient-to-br from-brand/20 to-accent/10 p-8 flex items-center justify-center">
-              <div className="text-center space-y-4">
-                <div className="w-32 h-32 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg">
-                  <div className="text-4xl font-bold text-brand">AM</div>
-                </div>
-                <div className="space-y-2">
-                  <h3 className="text-xl font-semibold text-gray-900">
-                    {t("teacherName")}
-                  </h3>
-                  <p className="text-gray-600">{t("teacherTitle")}</p>
-                  <p className="text-sm text-gray-500">
-                    {t("teacherExperience")}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+export interface HomeProof {
+  count: number;
+  average: number | null;
+  featured: { name: string; quote_en: string; quote_ar: string } | null;
 }
 
-function ServicesPreview() {
-  const tServices = useTranslations("servicesPreview");
-  const tCommon = useTranslations("common");
-
-  const services = [
+export default function HomePageClient({ proof }: { proof: HomeProof }) {
+  const t = useTranslations("refinement");
+  const services = useTranslations("servicesPreview");
+  const paths = [
     {
-      title: tServices("beginnerTitle"),
-      description: tServices("beginnerDescription"),
-      icon: <Sprout className="h-8 w-8" />,
+      key: "beginner",
+      level: "A1–A2",
+      href: { pathname: "/services" as const, hash: "beginner" },
     },
     {
-      title: tServices("intermediateTitle"),
-      description: tServices("intermediateDescription"),
-      icon: <Rocket className="h-8 w-8" />,
+      key: "intermediate",
+      level: "B1–B2",
+      href: { pathname: "/services" as const, hash: "intermediate" },
     },
     {
-      title: tServices("advancedTitle"),
-      description: tServices("advancedDescription"),
-      icon: <Target className="h-8 w-8" />,
+      key: "advanced",
+      level: "C1–C2",
+      href: { pathname: "/services" as const, hash: "advanced" },
     },
     {
-      title: tServices("ieltsTitle"),
-      description: tServices("ieltsDescription"),
-      icon: <Trophy className="h-8 w-8" />,
+      key: "ielts",
+      level: "IELTS",
+      href: { pathname: "/services" as const, hash: "ielts" },
+    },
+    {
+      key: "conversation",
+      level: "Speaking",
+      href: { pathname: "/services" as const, hash: "conversation" },
     },
   ];
-
   return (
-    <section className="section">
-      <div className="container">
-        <div className="text-center space-y-4 mb-12">
-          <h2 className="section-title">{tServices("title")}</h2>
-          <p className="lead max-w-2xl mx-auto">{tServices("subtitle")}</p>
+    <>
+      <section className="home-hero">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <div className="teacher-byline">
+              <span>
+                {t("byline")}
+                <small>{t("teacherRole")}</small>
+              </span>
+            </div>
+            <h1 className="hero-title">
+              {t("headline")} <em>{t("headlineAccent")}</em>
+            </h1>
+            <p className="hero-description">{t("description")}</p>
+            <div className="hero-actions">
+              <a
+                href={createTelegramUrl(TELEGRAM_MESSAGES.HERO_CTA)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button button-primary"
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                {t("talkToAya")}
+                <ArrowRight
+                  size={18}
+                  className="direction-arrow"
+                  aria-hidden="true"
+                />
+              </a>
+              <Link href="/services" className="button button-outline">
+                {t("exploreLessons")}
+              </Link>
+            </div>
+            <p className="hero-note">{t("contactNote")}</p>
+            <div className="hero-proof">
+              <div>
+                <strong dir="ltr">8.0</strong>
+                <span>{t("ieltsCredential")}</span>
+              </div>
+              <div>
+                <strong>TEFL</strong>
+                <span>{t("teflCredential")}</span>
+              </div>
+              {proof.count > 0 && (
+                <a
+                  href="#student-stories"
+                  aria-label={
+                    proof.average !== null
+                      ? t("ratingSummary", {
+                          rating: proof.average.toFixed(1),
+                          count: proof.count,
+                        })
+                      : t("reviewCount", { count: proof.count })
+                  }
+                >
+                  <strong>
+                    {proof.average !== null ? (
+                      <>
+                        <span dir="ltr">{proof.average.toFixed(1)}</span>
+                        <Star
+                          size={16}
+                          fill="currentColor"
+                          aria-hidden="true"
+                        />
+                      </>
+                    ) : (
+                      proof.count
+                    )}
+                  </strong>
+                  <span>{t("reviewCount", { count: proof.count })}</span>
+                </a>
+              )}
+            </div>
+          </div>
+          <LessonPreview proof={proof} className="hero-lesson" />
         </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {services.map((service, index) => (
-            <Card key={index} className="text-center group">
-              <CardContent className="pt-6">
-                <div className="text-brand mb-4 group-hover:scale-110 transition-transform duration-200 flex justify-center">
-                  {service.icon}
+      </section>
+      <section className="section learning-paths" aria-labelledby="paths-title">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">{t("pathsEyebrow")}</p>
+              <h2 id="paths-title" className="section-title">
+                {t("pathsTitle")}
+              </h2>
+            </div>
+            <p className="lead">{t("pathsDescription")}</p>
+          </div>
+          <div className="path-grid">
+            {paths.map((path, i) => (
+              <Link href={path.href} className="learning-path" key={path.key}>
+                <div className="path-top">
+                  <span className="path-number">0{i + 1}</span>
+                  <span className="path-level" dir="ltr">
+                    {path.key === "conversation"
+                      ? t("speakingLabel")
+                      : path.level}
+                  </span>
                 </div>
-                <h3 className="text-lg font-semibold mb-2">{service.title}</h3>
-                <p className="text-gray-600 text-sm">{service.description}</p>
-              </CardContent>
-            </Card>
-          ))}
+                <h3>{services(`${path.key}Title`)}</h3>
+                <p>{services(`${path.key}Description`)}</p>
+                <span className="path-link">
+                  <span className="path-link-text">{t("viewProgram")}</span>
+                  <ArrowRight
+                    size={18}
+                    className="direction-arrow"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            ))}
+          </div>
+          <p className="path-help">
+            {t("notSure")}{" "}
+            <Link href="/contact">
+              {t("findLevel")}
+              <ArrowRight
+                size={15}
+                className="direction-arrow"
+                aria-hidden="true"
+              />
+            </Link>
+          </p>
         </div>
-        <div className="text-center mt-8">
-          <Link href="/services">
-            <Button variant="outline">{tCommon("viewAllServices")}</Button>
-          </Link>
+      </section>
+      <section className="section meet-section" aria-labelledby="meet-title">
+        <div className="container meet-grid">
+          <aside className="teacher-card" aria-label={t("byline")}>
+            <div className="teacher-card-mark" aria-hidden="true">
+              <span>AM</span>
+            </div>
+            <p className="teacher-card-name">{t("byline")}</p>
+            <p className="teacher-card-role">
+              <span className="role-long">{t("meetRole")}</span>
+              <span className="role-short">{t("meetRoleShort")}</span>
+            </p>
+            <ul className="teacher-facts">
+              <li>
+                <strong dir="ltr">IELTS 8.0</strong>
+                <span>{t("factIelts")}</span>
+              </li>
+              <li>
+                <strong>TEFL</strong>
+                <span>{t("factTefl")}</span>
+              </li>
+              <li>
+                <strong>{t("factOnlineTitle")}</strong>
+                <span>{t("factOnline")}</span>
+              </li>
+            </ul>
+            <p className="teacher-card-note">{t("cardNote")}</p>
+            <p
+              className="teacher-card-sign"
+              lang="en"
+              dir="ltr"
+              aria-hidden="true"
+            >
+              Aya
+              <svg viewBox="0 0 120 12" fill="none">
+                <path
+                  d="M2 8c30-6 70-7 116-3"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </p>
+          </aside>
+          <div className="meet-copy">
+            <p className="eyebrow">{t("meetEyebrow")}</p>
+            <h2 id="meet-title" className="meet-title">
+              {t("meetTitle")}
+            </h2>
+            <p className="meet-intro">{t("meetIntro")}</p>
+            <h3 className="approach-heading">{t("approachHeading")}</h3>
+            <ol className="approach-steps">
+              {[1, 2, 3].map((n) => (
+                <li key={n}>
+                  <span className="step-number">0{n}</span>
+                  <div>
+                    <h4>{t(`step${n}Title`)}</h4>
+                    <p>{t(`step${n}Description`)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="meet-actions">
+              <a
+                href={createTelegramUrl(TELEGRAM_MESSAGES.ABOUT_INQUIRY)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button button-primary"
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                {t("talkToAya")}
+              </a>
+              <Link href="/about" className="text-link">
+                {t("meetAya")}
+                <ArrowRight
+                  size={17}
+                  className="direction-arrow"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 
-export default function HomePageClient() {
+function LessonPreview({
+  proof,
+  className,
+}: {
+  proof: HomeProof;
+  className: string;
+}) {
+  const t = useTranslations("refinement");
+  const locale = useLocale();
   return (
-    <>
-      <HeroSection />
-      <ServicesPreview />
-    </>
+    <div className={`lesson-preview ${className}`}>
+      <div className="lesson-topline">
+        <span>{t("lessonEyebrow")}</span>
+        <span>AM Teachings</span>
+      </div>
+      <div className="lesson-sheet">
+        <span className="lesson-subject">{t("lessonSubject")}</span>
+        <p className="lesson-title">{t("lessonTitle")}</p>
+        <p className="lesson-prompt">{t("lessonPrompt")}</p>
+        <div className="lesson-correction" lang="en" dir="ltr">
+          <p className="lesson-attempt">
+            <span
+              className="lesson-tag"
+              lang={locale}
+              dir={locale === "ar" ? "rtl" : "ltr"}
+            >
+              <X size={13} aria-hidden="true" />
+              {t("lessonWrongLabel")}
+            </span>
+            <del>I am agree with you.</del>
+          </p>
+          <p className="lesson-sentence">
+            <span
+              className="lesson-tag is-right"
+              lang={locale}
+              dir={locale === "ar" ? "rtl" : "ltr"}
+            >
+              <Check size={13} aria-hidden="true" />
+              {t("lessonRightLabel")}
+            </span>
+            I <span className="lesson-fix">agree</span> with you.
+            <svg viewBox="0 0 260 15" fill="none" aria-hidden="true">
+              <path
+                d="M3 9c55-8 146-9 251-4M22 13c71-6 145-7 218-5"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </p>
+        </div>
+        <div className="teacher-note">
+          <PenLine size={17} aria-hidden="true" />
+          <p>
+            {t.rich("teacherNote", {
+              en: (chunks) => (
+                <bdi lang="en" dir="ltr">
+                  {chunks}
+                </bdi>
+              ),
+              ex: (chunks) => (
+                <span className="note-example" lang="en" dir="ltr">
+                  {chunks}
+                </span>
+              ),
+            })}
+          </p>
+        </div>
+        <div className="lesson-signoff">
+          <span>{t("practiceLabel")}</span>
+          <span>{t("byline")}</span>
+        </div>
+      </div>
+      {proof.featured && (
+        <figure className="hero-testimonial">
+          <div className="quote-mark" aria-hidden="true">
+            “
+          </div>
+          <blockquote>
+            {cleanQuote(
+              locale === "ar"
+                ? proof.featured.quote_ar
+                : proof.featured.quote_en,
+              locale,
+              proof.featured.name
+            )}
+          </blockquote>
+          <figcaption>
+            <span>{proof.featured.name}</span>
+            <a href="#student-stories">
+              {t("readStories")}
+              <ArrowRight
+                size={14}
+                className="direction-arrow"
+                aria-hidden="true"
+              />
+            </a>
+          </figcaption>
+        </figure>
+      )}
+    </div>
   );
 }
