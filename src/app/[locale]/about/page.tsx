@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import AboutPageClient from "./AboutPageClient";
 
-export const metadata: Metadata = {
-  title: "About Aya Mohsen | AM Teachings",
-  description:
-    "Aya Mohsen teaches General English, conversation and IELTS preparation online. IELTS overall score 8.0 and a TEFL Training Certificate.",
-  keywords:
-    "Aya Mohsen, English teacher, IELTS preparation, English tutor, language learning",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMetadata(locale, "about");
+}
 
 export default function AboutPage() {
   return <AboutPageClient />;

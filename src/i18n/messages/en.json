@@ -48,7 +48,7 @@
   },
   "about": {
     "title": "About Aya Mohsen",
-    "description": "I teach General English, conversation and IELTS preparation online. My own IELTS overall score is 8.0, and I hold a TEFL Training Certificate from Glory Academy and Ain Shams University.",
+    "description": "I teach English online: General English, conversation practice and IELTS preparation, for learners who want to use their English with confidence.",
     "qualifications": {
       "title": "Qualifications",
       "subtitle": "The training behind my lessons.",
@@ -78,8 +78,8 @@
       "yearsDescription": "Learn from wherever you are, with lessons planned around your goals."
     },
     "philosophy": {
-      "title": "My teaching philosophy",
-      "subtitle": "Every learner is different, so every plan is too.",
+      "title": "How I teach",
+      "subtitle": "Two ideas shape every lesson.",
       "personalizedTitle": "Lessons shaped around you",
       "personalizedDescription": "Before we plan anything, I ask what you need English for: a job interview, your studies, an exam or simply talking with people. Then we build each lesson around that, at a pace that works for you.",
       "approachTitle": "My approach",
@@ -110,7 +110,9 @@
       "subtitle": "Tell me where you are now and where you’d like to be. We can work out the right lessons together.",
       "bookButton": "Discuss your learning goals",
       "contactButton": "Have Questions? Contact Me"
-    }
+    },
+    "story": "I’ve tutored English one-to-one since 2023. What I enjoy most is the moment a student stops translating in their head and simply says what they mean. Every lesson is built to get you there.",
+    "cardNote": "Tell me your goal, and we’ll build the lessons around it."
   },
   "contact": {
     "title": "Contact Aya Mohsen",
@@ -202,56 +204,44 @@
     "structuredPrograms": "Each level builds the skills you need for the next, at a pace that suits you.",
     "beginnerTitle": "Beginner English",
     "beginnerSubtitle": "A1-A2 Level • Foundation Building",
-    "beginnerDescription": "Start your English journey with confidence. Perfect for complete beginners or those who need to strengthen their basics.",
+    "beginnerDescription": "For complete beginners, or anyone who wants to rebuild their basics properly.",
     "beginnerFeatures": [
-      "Basic grammar structures and sentence formation",
-      "Essential vocabulary for daily conversations",
-      "Pronunciation and listening skills development",
-      "Simple reading and writing exercises",
-      "Numbers, dates, and time expressions",
-      "Introductions and basic personal information"
+      "Everyday grammar and how to build a sentence",
+      "The words you need for daily life",
+      "Clear pronunciation from the start"
     ],
     "beginnerOutcomes": [
-      "Understand and use basic English phrases",
       "Introduce yourself and ask simple questions",
-      "Handle basic everyday situations",
-      "Build confidence in speaking English"
+      "Handle everyday situations",
+      "Feel comfortable speaking from the first weeks"
     ],
     "beginnerDuration": "3-6 months",
     "intermediateTitle": "Intermediate English",
     "intermediateSubtitle": "B1-B2 Level • Skills Development",
-    "intermediateDescription": "Develop fluency and confidence in everyday communication. Perfect for students ready to take their English to the next level.",
+    "intermediateDescription": "For learners who can get by and want to speak and write with more ease.",
     "intermediateFeatures": [
-      "Complex grammar patterns and tenses",
-      "Expanded vocabulary and idiomatic expressions",
-      "Conversational skills and discussion topics",
-      "Reading comprehension with longer texts",
-      "Email writing and formal communication",
-      "Listening to native speaker materials"
+      "The tenses and structures that trip people up",
+      "Conversation practice on topics you choose",
+      "Emails and clear written messages"
     ],
     "intermediateOutcomes": [
-      "Communicate fluently in most situations",
-      "Express opinions and participate in discussions",
-      "Understand movies, news, and podcasts",
-      "Write clear and detailed texts"
+      "Share opinions and join discussions",
+      "Follow films, news and podcasts more easily",
+      "Write clearly at work or for study"
     ],
     "intermediateDuration": "4-8 months",
     "advancedTitle": "Advanced English",
     "advancedSubtitle": "C1-C2 Level • Mastery & Fluency",
-    "advancedDescription": "Refine complex structures, idioms and nuance for professional and academic English.",
+    "advancedDescription": "For confident speakers who want precision, nuance and a professional edge.",
     "advancedFeatures": [
-      "Advanced grammar and complex structures",
-      "Sophisticated vocabulary and nuanced expressions",
-      "Business and academic English skills",
-      "Critical thinking and argumentation",
-      "Advanced writing techniques",
-      "Cultural context and native-like fluency"
+      "Complex structures and natural phrasing",
+      "Professional and academic English",
+      "Building an argument in speech and writing"
     ],
     "advancedOutcomes": [
-      "Express yourself fluently and precisely",
-      "Handle complex professional situations",
-      "Understand implicit meaning and nuance",
-      "Produce sophisticated written work"
+      "Say exactly what you mean",
+      "Handle meetings, presentations and interviews",
+      "Understand tone and implied meaning"
     ],
     "advancedDuration": "6-12 months",
     "ielts": {
@@ -581,5 +571,18 @@
     "speakingLabel": "Speaking",
     "meetRoleShort": "English & IELTS teacher",
     "ratingSummary": "Rated {rating} out of 5 from {count} student reviews"
+  },
+  "meta": {
+    "siteTitle": "AM Teachings | English & IELTS lessons with Aya Mohsen",
+    "siteDescription": "General English, conversation practice and IELTS preparation with Aya Mohsen, an English teacher with an IELTS overall score of 8.0 and a TEFL Training Certificate.",
+    "homeTitle": "English lessons & IELTS preparation with Aya Mohsen | AM Teachings",
+    "homeDescription": "Build confidence in English with Aya Mohsen. General English, conversation practice and IELTS preparation, with lessons shaped around your goals.",
+    "aboutTitle": "About Aya Mohsen | AM Teachings",
+    "aboutDescription": "Aya Mohsen teaches General English, conversation and IELTS preparation online. IELTS overall score 8.0 and a TEFL Training Certificate.",
+    "servicesTitle": "English courses & IELTS preparation | AM Teachings",
+    "servicesDescription": "Beginner to advanced English, conversation practice and IELTS preparation with Aya Mohsen, adapted to your level and goals.",
+    "contactTitle": "Contact Aya Mohsen | AM Teachings",
+    "contactDescription": "Tell Aya your English goals by Telegram or email, and find the right starting point for your lessons.",
+    "ogAlt": "AM Teachings – English & IELTS lessons with Aya Mohsen"
   }
 }

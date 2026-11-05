@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import HomePageClient, { type HomeProof } from "./HomePageClient";
 import TestimonialsSection from "@/components/testimonials/TestimonialsSection";
 import CTASection from "@/components/home/CTASection";
 import { client } from "@/lib/sanity/client";
 import { CONTACT_INFO } from "@/lib/constants";
 
-export const metadata: Metadata = {
-  title: "English lessons & IELTS preparation with Aya Mohsen | AM Teachings",
-  description:
-    "Build confidence in English with Aya Mohsen. Explore General English, conversation practice and IELTS preparation, with lessons shaped around your goals.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMetadata(locale, "home");
+}
 
 export default async function Home() {
   const reviews = await client.fetch<

@@ -51,43 +51,45 @@ const latinSerif = Source_Serif_4({
   variable: "--font-latin-serif",
 });
 
-export const metadata: Metadata = {
-  title: "AM Teachings | English & IELTS lessons with Aya Mohsen",
-  description:
-    "General English, conversation practice and IELTS preparation with Aya Mohsen, an English teacher with an IELTS score of 8.0 and a TEFL training certificate.",
-  keywords:
-    "English lessons, IELTS preparation, General English, Spoken English, Aya Mohsen, TEFL, English teacher",
-  authors: [{ name: "Aya Mohsen" }],
-  creator: "AM Teachings",
-  publisher: "AM Teachings",
-  metadataBase: new URL(
-    process.env.SITE_URL || "https://amteachings.ayamohsen.com"
-  ),
-  openGraph: {
-    title: "AM Teachings | English & IELTS lessons with Aya Mohsen",
-    description:
-      "General English, conversation practice and IELTS preparation with Aya Mohsen.",
-    url: process.env.SITE_URL || "https://amteachings.ayamohsen.com",
-    siteName: "AM Teachings",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "AM Teachings – English & IELTS lessons with Aya Mohsen",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "AM Teachings | English & IELTS lessons with Aya Mohsen",
-    description:
-      "Learn General English, Spoken English, and IELTS preparation with Aya Mohsen.",
-    images: ["/opengraph-image"],
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const siteUrl = process.env.SITE_URL || "https://amteachings.ayamohsen.com";
+  const title = t("siteTitle");
+  const description = t("siteDescription");
+  return {
+    title,
+    description,
+    keywords:
+      "English lessons, IELTS preparation, General English, Spoken English, Aya Mohsen, TEFL, English teacher",
+    authors: [{ name: "Aya Mohsen" }],
+    creator: "AM Teachings",
+    publisher: "AM Teachings",
+    metadataBase: new URL(siteUrl),
+    openGraph: {
+      title,
+      description,
+      url: siteUrl,
+      siteName: "AM Teachings",
+      images: [
+        { url: "/opengraph-image", width: 1200, height: 630, alt: t("ogAlt") },
+      ],
+      locale: locale === "ar" ? "ar_EG" : "en_US",
+      alternateLocale: locale === "ar" ? ["en_US"] : ["ar_EG"],
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/opengraph-image"],
+    },
+  };
+}
 
 export default async function LocaleLayout({
   children,

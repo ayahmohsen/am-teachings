@@ -1,15 +1,14 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { Check, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import CTASection from "@/components/home/CTASection";
 import { createTelegramUrl, TELEGRAM_MESSAGES } from "@/lib/constants";
 
 function HeroSection() {
   const t = useTranslations("about");
   const copy = useTranslations("refinement");
-  const locale = useLocale();
 
   return (
     <section className="services-intro about-intro">
@@ -18,6 +17,7 @@ function HeroSection() {
           <p className="eyebrow">{copy("meetEyebrow")}</p>
           <h1>{t("title")}</h1>
           <p className="lead">{t("description")}</p>
+          <p className="about-story">{t("story")}</p>
           <div className="about-actions">
             <a
               href={createTelegramUrl(TELEGRAM_MESSAGES.ABOUT_INQUIRY)}
@@ -36,23 +36,7 @@ function HeroSection() {
         <aside className="teacher-card" aria-label={copy("byline")}>
           <p className="teacher-card-name">{copy("byline")}</p>
           <p className="teacher-card-role">{copy("meetRole")}</p>
-          <p className="teacher-card-note">{copy("cardNote")}</p>
-          <p
-            className="teacher-card-sign"
-            lang={locale}
-            dir={locale === "ar" ? "rtl" : "ltr"}
-            aria-hidden="true"
-          >
-            {locale === "ar" ? "آية" : "Aya"}
-            <svg viewBox="0 0 120 12" fill="none">
-              <path
-                d="M2 8c30-6 70-7 116-3"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
-          </p>
+          <p className="teacher-card-note">{t("cardNote")}</p>
         </aside>
       </div>
     </section>
@@ -107,56 +91,16 @@ function QualificationsSection() {
   );
 }
 
-function ExperienceSection() {
-  const t = useTranslations("about.experience");
-  const steps = [
-    ["studentsTitle", "studentsDescription"],
-    ["successTitle", "successDescription"],
-    ["yearsTitle", "yearsDescription"],
-  ] as const;
-
-  return (
-    <section
-      className="section meet-section"
-      aria-labelledby="experience-title"
-    >
-      <div className="container about-steps-grid">
-        <div>
-          <h2 id="experience-title" className="section-title">
-            {t("title")}
-          </h2>
-          <p className="lead about-steps-lead">{t("subtitle")}</p>
-        </div>
-        <ol className="approach-steps">
-          {steps.map(([title, description], i) => (
-            <li key={title}>
-              <span className="step-number">0{i + 1}</span>
-              <div>
-                <h3 className="about-step-title">{t(title)}</h3>
-                <p>{t(description)}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 function PhilosophySection() {
   const t = useTranslations("about.philosophy");
   const blocks = [
     {
       title: t("personalizedTitle"),
       body: t("personalizedDescription"),
-      listTitle: t("approachTitle"),
-      items: [1, 2, 3, 4].map((n) => t(`approach${n}`)),
     },
     {
       title: t("confidenceTitle"),
       body: t("confidenceDescription"),
-      listTitle: t("principlesTitle"),
-      items: [1, 2, 3, 4].map((n) => t(`principle${n}`)),
     },
   ];
 
@@ -174,15 +118,6 @@ function PhilosophySection() {
             <article key={block.title} className="philosophy-block">
               <h3>{block.title}</h3>
               <p>{block.body}</p>
-              <h4>{block.listTitle}</h4>
-              <ul>
-                {block.items.map((item) => (
-                  <li key={item}>
-                    <Check size={16} aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
             </article>
           ))}
         </div>
@@ -196,7 +131,6 @@ export default function AboutPageClient() {
     <>
       <HeroSection />
       <QualificationsSection />
-      <ExperienceSection />
       <PhilosophySection />
       <CTASection />
     </>

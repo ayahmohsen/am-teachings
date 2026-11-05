@@ -195,6 +195,9 @@ export default function HomePageClient({ proof }: { proof: HomeProof }) {
               <span className="role-long">{t("meetRole")}</span>
               <span className="role-short">{t("meetRoleShort")}</span>
             </p>
+            <p className="teacher-card-inline" aria-hidden="true">
+              <bdi dir="ltr">IELTS 8.0</bdi> · TEFL · {t("factOnlineTitle")}
+            </p>
             <ul className="teacher-facts">
               <li>
                 <strong dir="ltr">IELTS 8.0</strong>
@@ -210,22 +213,6 @@ export default function HomePageClient({ proof }: { proof: HomeProof }) {
               </li>
             </ul>
             <p className="teacher-card-note">{t("cardNote")}</p>
-            <p
-              className="teacher-card-sign"
-              lang={locale}
-              dir={locale === "ar" ? "rtl" : "ltr"}
-              aria-hidden="true"
-            >
-              {locale === "ar" ? "آية" : "Aya"}
-              <svg viewBox="0 0 120 12" fill="none">
-                <path
-                  d="M2 8c30-6 70-7 116-3"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </p>
           </aside>
           <div className="meet-copy">
             <p className="eyebrow">{t("meetEyebrow")}</p>
@@ -284,7 +271,6 @@ function LessonPreview({
     <div className={`lesson-preview ${className}`}>
       <div className="lesson-topline">
         <span>{t("lessonEyebrow")}</span>
-        <span>AM Teachings</span>
       </div>
       <div className="lesson-sheet">
         <span className="lesson-subject">{t("lessonSubject")}</span>
@@ -347,7 +333,7 @@ function LessonPreview({
       {proof.featured && (
         <figure className="hero-testimonial">
           <div className="quote-mark" aria-hidden="true">
-            “
+            {locale === "ar" ? "«" : "“"}
           </div>
           <blockquote>
             {cleanQuote(

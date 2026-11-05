@@ -197,11 +197,6 @@ export default function ServicesPage() {
                 <m.icon size={22} className="text-brand" aria-hidden="true" />
                 <h3>{t(`ielts.${m.key}Title`)}</h3>
                 <p>{t(`ielts.${m.key}Description`)}</p>
-                <ul>
-                  {(t.raw(`ielts.${m.key}Skills`) as string[]).map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
               </article>
             ))}
           </div>
@@ -217,19 +212,17 @@ export default function ServicesPage() {
             {specialized.map((key, i) => (
               <article key={key} id={key} className="specialized-course">
                 <p className="path-number">0{i + 1}</p>
-                <h3 className="text-xl font-semibold mt-4 mb-2">
+                <h3 className="specialized-title">
                   {t(`specialized.${key}Title`)}
                 </h3>
-                <p className="text-sm text-gray-600">
+                <p className="specialized-description">
                   {t(`specialized.${key}Description`)}
                 </p>
-                <ul className="text-sm text-gray-600 space-y-2 my-5">
-                  {(t.raw(`specialized.${key}Features`) as string[]).map(
-                    (f) => (
-                      <li key={f}>{f}</li>
-                    )
+                <p className="specialized-topics">
+                  {(t.raw(`specialized.${key}Features`) as string[]).join(
+                    " · "
                   )}
-                </ul>
+                </p>
                 <Link href="/contact" className="text-link mt-auto">
                   {t("contactMe")}
                   <ArrowRight

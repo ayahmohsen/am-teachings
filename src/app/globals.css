@@ -3016,3 +3016,76 @@ html[dir="rtl"] body {
   margin-top: 0.75rem;
   max-width: 360px;
 }
+
+/* Services, About and narrow-screen refinements */
+.specialized-title {
+  margin-top: 0.75rem;
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--gray-900);
+}
+.specialized-description {
+  margin-top: 0.4rem;
+  font-size: 15px;
+  color: var(--gray-700);
+}
+.specialized-topics {
+  margin-block: 0.9rem 1.25rem;
+  font-size: 14px;
+  color: var(--gray-600);
+}
+[dir="rtl"] .specialized-topics,
+[dir="rtl"] .specialized-description {
+  font-size: 16px;
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .specialized-topics {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+    align-self: center;
+  }
+}
+.about-story {
+  margin-top: 1rem;
+  max-width: 620px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--gray-700);
+}
+[dir="rtl"] .about-story {
+  font-size: 17px;
+}
+.teacher-card-inline {
+  display: none;
+}
+[dir="rtl"] .lesson-tag {
+  margin-left: auto;
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .review-card.is-lead {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .teacher-card-inline {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 14px;
+    font-weight: 600;
+    color: #dce8fc;
+  }
+}
+@media (max-width: 360px) {
+  .hero-proof {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0.75rem;
+  }
+  .hero-proof > *:nth-child(3) {
+    grid-column: 1 / -1;
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid #d8e2f0;
+  }
+}
