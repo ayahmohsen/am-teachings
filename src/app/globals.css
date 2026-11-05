@@ -2587,3 +2587,54 @@ summary {
     gap: 0.4rem;
   }
 }
+
+/* Course list before the lesson example on mobile; lead review in full */
+.paths-lesson {
+  display: none;
+}
+.review-card.is-lead .review-quote {
+  display: block;
+  overflow: visible;
+}
+@media (max-width: 640px) {
+  .hero-lesson {
+    display: none;
+  }
+  .paths-lesson {
+    display: block;
+    margin-top: 1.75rem;
+  }
+  .paths-lesson .lesson-prompt,
+  .paths-lesson .lesson-signoff,
+  .paths-lesson .hero-testimonial {
+    display: none;
+  }
+  .paths-lesson .lesson-sheet {
+    padding: 1rem 1.1rem 0.9rem;
+  }
+  .paths-lesson .lesson-correction {
+    margin-block: 0.6rem 0.5rem;
+  }
+  .paths-lesson .lesson-attempt {
+    margin-bottom: 0.35rem;
+  }
+  .paths-lesson .lesson-correction .lesson-sentence {
+    font-size: 24px;
+  }
+  .paths-lesson .teacher-note {
+    padding-top: 0.55rem;
+  }
+}
+@media (max-width: 360px) {
+  .hero-proof {
+    grid-template-columns: 1.45fr 1fr 1fr;
+  }
+}
+@media (max-width: 360px) {
+  .hero-proof {
+    grid-template-columns: 1.3fr 1.15fr 0.85fr;
+  }
+  .hero-proof > * {
+    padding-inline: 0.55rem;
+  }
+}

@@ -173,6 +173,7 @@ export default function HomePageClient({ proof }: { proof: HomeProof }) {
               />
             </Link>
           </p>
+          <LessonPreview proof={proof} className="paths-lesson" />
         </div>
       </section>
       <section className="section meet-section" aria-labelledby="meet-title">

@@ -94,10 +94,12 @@ function TestimonialCard({
   testimonial,
   locale,
   onExpand,
+  lead = false,
 }: {
   testimonial: Testimonial;
   locale: string;
   onExpand: () => void;
+  lead?: boolean;
 }) {
   const quote = locale === "ar" ? testimonial.quote_ar : testimonial.quote_en;
   const t = useTranslations("refinement");
@@ -118,7 +120,7 @@ function TestimonialCard({
   }, [quote]);
 
   return (
-    <article className="review-card">
+    <article className={lead ? "review-card is-lead" : "review-card"}>
       <Rating
         rating={testimonial.rating}
         label={t("reviewRating", { rating: testimonial.rating })}
@@ -208,7 +210,21 @@ export default function TestimonialsGrid({
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const displayedTestimonials = testimonials.slice(0, visibleCount);
+  // Lead with a concise review so the first one reads in full.
+  const ordered = (() => {
+    const lengthOf = (r: Testimonial) =>
+      (locale === "ar" ? r.quote_ar : r.quote_en)?.length ?? 0;
+    const lead = testimonials.findIndex(
+      (r) => r.rating === 5 && lengthOf(r) >= 80 && lengthOf(r) <= 200
+    );
+    if (lead <= 0) return testimonials;
+    return [
+      testimonials[lead],
+      ...testimonials.slice(0, lead),
+      ...testimonials.slice(lead + 1),
+    ];
+  })();
+  const displayedTestimonials = ordered.slice(0, visibleCount);
   const hasMore = visibleCount < testimonials.length;
   const remainingCount = testimonials.length - visibleCount;
   const expandedTestimonial = testimonials.find((t) => t._id === expandedId);
@@ -234,8 +250,9 @@ export default function TestimonialsGrid({
     <>
       <div ref={containerRef}>
         <div className="review-grid">
-          {displayedTestimonials.map((testimonial) => (
+          {displayedTestimonials.map((testimonial, index) => (
             <TestimonialCard
+              lead={index === 0}
               key={testimonial._id}
               testimonial={testimonial}
               locale={locale}
