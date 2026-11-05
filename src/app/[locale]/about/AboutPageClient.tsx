@@ -1,76 +1,59 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
-import { Button } from "@/components/ui/Button";
-import { Card, CardContent } from "@/components/ui/Card";
-import {
-  MessageCircle,
-  GraduationCap,
-  Award,
-  Users,
-  BookOpen,
-  Target,
-  CheckCircle,
-  Rocket,
-  Trophy,
-} from "lucide-react";
-import { createWhatsAppUrl, WHATSAPP_MESSAGES } from "@/lib/constants";
+import { Check, MessageCircle } from "lucide-react";
+import CTASection from "@/components/home/CTASection";
+import { createTelegramUrl, TELEGRAM_MESSAGES } from "@/lib/constants";
 
 function HeroSection() {
   const t = useTranslations("about");
   const copy = useTranslations("refinement");
-
-  const handleWhatsAppContact = () => {
-    window.open(createWhatsAppUrl(WHATSAPP_MESSAGES.ABOUT_INQUIRY), "_blank");
-  };
+  const locale = useLocale();
 
   return (
-    <section className="section bg-gradient-to-br from-brand-light to-white">
-      <div className="container">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-                {t("title")}
-              </h1>
-              <p className="lead">{t("description")}</p>
-            </div>
-            <div className="flex flex-col gap-4 sm:flex-row">
-              <Button
-                size="lg"
-                className="w-full sm:w-auto flex items-center space-x-2"
-                onClick={handleWhatsAppContact}
-              >
-                <MessageCircle className="h-5 w-5" />
-                <span>{copy("talkToAya")}</span>
-              </Button>
-              <Link href="/contact" className="button button-outline">
-                {copy("emailInstead")}
-              </Link>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="aspect-square w-full max-w-md mx-auto rounded-3xl bg-gradient-to-br from-brand/20 to-accent/10 p-8 flex items-center justify-center">
-              <div className="text-center space-y-4">
-                <div className="w-48 h-48 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg">
-                  <div className="text-6xl font-bold text-brand">AM</div>
-                </div>
-                <div className="space-y-2">
-                  <h3 className="text-2xl font-semibold text-gray-900">
-                    {copy("byline")}
-                  </h3>
-                  <p className="text-gray-600 font-medium">
-                    {t("qualifications.americanDiploma")}
-                  </p>
-                  <p className="text-sm text-gray-500">
-                    {t("qualifications.ieltsScore")}
-                  </p>
-                </div>
-              </div>
-            </div>
+    <section className="services-intro about-intro">
+      <div className="container about-intro-grid">
+        <div>
+          <p className="eyebrow">{copy("meetEyebrow")}</p>
+          <h1>{t("title")}</h1>
+          <p className="lead">{t("description")}</p>
+          <div className="about-actions">
+            <a
+              href={createTelegramUrl(TELEGRAM_MESSAGES.ABOUT_INQUIRY)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button button-primary"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              {copy("talkToAya")}
+            </a>
+            <Link href="/contact" className="text-link">
+              {copy("emailInstead")}
+            </Link>
           </div>
         </div>
+        <aside className="teacher-card" aria-label={copy("byline")}>
+          <p className="teacher-card-name">{copy("byline")}</p>
+          <p className="teacher-card-role">{copy("meetRole")}</p>
+          <p className="teacher-card-note">{copy("cardNote")}</p>
+          <p
+            className="teacher-card-sign"
+            lang={locale}
+            dir={locale === "ar" ? "rtl" : "ltr"}
+            aria-hidden="true"
+          >
+            {locale === "ar" ? "آية" : "Aya"}
+            <svg viewBox="0 0 120 12" fill="none">
+              <path
+                d="M2 8c30-6 70-7 116-3"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          </p>
+        </aside>
       </div>
     </section>
   );
@@ -78,233 +61,127 @@ function HeroSection() {
 
 function QualificationsSection() {
   const t = useTranslations("about.qualifications");
-
   const qualifications = [
     {
-      title: t("americanDiploma"),
-      institution: t("americanDiplomaInstitution"),
-      year: t("diplomaTag"),
-      icon: <GraduationCap className="h-8 w-8" />,
-    },
-    {
       title: t("ieltsScore"),
-      institution: t("ieltsInstitution"),
-      year: t("ieltsTag"),
-      icon: <Trophy className="h-8 w-8" />,
+      detail: t("ieltsInstitution"),
+      tag: t("ieltsTag"),
     },
     {
       title: t("teachingLicense"),
-      institution: t("teachingLicenseInstitution"),
-      year: "2021",
-      icon: <Award className="h-8 w-8" />,
+      detail: t("teachingLicenseInstitution"),
+      tag: "2021",
+    },
+    {
+      title: t("americanDiploma"),
+      detail: t("americanDiplomaInstitution"),
+      tag: t("diplomaTag"),
     },
     {
       title: t("specialist"),
-      institution: t("specialistInstitution"),
-      year: t("focusTag"),
-      icon: <BookOpen className="h-8 w-8" />,
+      detail: t("specialistInstitution"),
+      tag: t("focusTag"),
     },
   ];
 
   return (
-    <section className="section">
+    <section className="section" aria-labelledby="qualifications-title">
       <div className="container">
-        <div className="text-center space-y-4 mb-12">
-          <h2 className="section-title">{t("title")}</h2>
-          <p className="lead max-w-2xl mx-auto">{t("subtitle")}</p>
+        <div className="section-heading">
+          <h2 id="qualifications-title" className="section-title">
+            {t("title")}
+          </h2>
+          <p className="lead">{t("subtitle")}</p>
         </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {qualifications.map((qual, index) => (
-            <Card key={index} className="text-center group">
-              <CardContent className="pt-6">
-                <div className="text-brand mb-4 group-hover:scale-110 transition-transform duration-200 flex justify-center">
-                  {qual.icon}
-                </div>
-                <h3 className="font-semibold mb-2 text-gray-900">
-                  {qual.title}
-                </h3>
-                <p className="text-gray-600 text-sm mb-1">{qual.institution}</p>
-                <p className="text-brand font-medium text-sm">{qual.year}</p>
-              </CardContent>
-            </Card>
+        <ul className="qual-grid">
+          {qualifications.map((q) => (
+            <li key={q.title} className="qual-item">
+              <span className="path-level">{q.tag}</span>
+              <h3>{q.title}</h3>
+              <p>{q.detail}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
 }
 
 function ExperienceSection() {
-  const tExperience = useTranslations("about.experience");
-
-  const experiences = [
-    {
-      title: tExperience("studentsTitle"),
-      description: tExperience("studentsDescription"),
-      icon: <Users className="h-6 w-6" />,
-    },
-    {
-      title: tExperience("successTitle"),
-      description: tExperience("successDescription"),
-      icon: <Target className="h-6 w-6" />,
-    },
-    {
-      title: tExperience("yearsTitle"),
-      description: tExperience("yearsDescription"),
-      icon: <Award className="h-6 w-6" />,
-    },
-  ];
+  const t = useTranslations("about.experience");
+  const steps = [
+    ["studentsTitle", "studentsDescription"],
+    ["successTitle", "successDescription"],
+    ["yearsTitle", "yearsDescription"],
+  ] as const;
 
   return (
-    <section className="section bg-gray-50">
-      <div className="container">
-        <div className="text-center space-y-4 mb-12">
-          <h2 className="section-title">{tExperience("title")}</h2>
-          <p className="lead max-w-2xl mx-auto">{tExperience("subtitle")}</p>
-        </div>
-        <div className="grid gap-8 md:grid-cols-3">
-          {experiences.map((exp, index) => (
-            <div key={index} className="text-center">
-              <div className="w-16 h-16 bg-brand text-white rounded-full flex items-center justify-center mx-auto mb-4">
-                {exp.icon}
+    <section
+      className="section meet-section"
+      aria-labelledby="experience-title"
+    >
+      <div className="container about-steps-grid">
+        <h2 id="experience-title" className="section-title">
+          {t("title")}
+        </h2>
+        <ol className="approach-steps">
+          {steps.map(([title, description], i) => (
+            <li key={title}>
+              <span className="step-number">0{i + 1}</span>
+              <div>
+                <h3 className="about-step-title">{t(title)}</h3>
+                <p>{t(description)}</p>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                {exp.title}
-              </h3>
-              <p className="text-gray-600">{exp.description}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
 }
 
 function PhilosophySection() {
-  const tPhilosophy = useTranslations("about.philosophy");
+  const t = useTranslations("about.philosophy");
+  const blocks = [
+    {
+      title: t("personalizedTitle"),
+      body: t("personalizedDescription"),
+      listTitle: t("approachTitle"),
+      items: [1, 2, 3, 4].map((n) => t(`approach${n}`)),
+    },
+    {
+      title: t("confidenceTitle"),
+      body: t("confidenceDescription"),
+      listTitle: t("principlesTitle"),
+      items: [1, 2, 3, 4].map((n) => t(`principle${n}`)),
+    },
+  ];
 
   return (
-    <section className="section">
+    <section className="section" aria-labelledby="philosophy-title">
       <div className="container">
-        <div className="text-center space-y-4 mb-12">
-          <h2 className="section-title">{tPhilosophy("title")}</h2>
-          <p className="lead max-w-2xl mx-auto">{tPhilosophy("subtitle")}</p>
+        <div className="section-heading">
+          <h2 id="philosophy-title" className="section-title">
+            {t("title")}
+          </h2>
+          <p className="lead">{t("subtitle")}</p>
         </div>
-
-        <div className="space-y-12">
-          <div className="grid gap-8 md:grid-cols-2 items-center">
-            <div className="space-y-4">
-              <h3 className="text-2xl font-semibold text-gray-900 flex items-center space-x-2">
-                <Target className="h-6 w-6 text-brand" />
-                <span>{tPhilosophy("personalizedTitle")}</span>
-              </h3>
-              <p className="text-gray-600">
-                {tPhilosophy("personalizedDescription")}
-              </p>
-            </div>
-            <div className="bg-accent/10 rounded-2xl p-6">
-              <div className="space-y-4">
-                <h4 className="font-semibold text-gray-900">
-                  {tPhilosophy("approachTitle")}
-                </h4>
-                <ul className="space-y-2 text-gray-600">
-                  <li className="flex items-start space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                    <span>{tPhilosophy("approach1")}</span>
+        <div className="philosophy-grid">
+          {blocks.map((block) => (
+            <article key={block.title} className="philosophy-block">
+              <h3>{block.title}</h3>
+              <p>{block.body}</p>
+              <h4>{block.listTitle}</h4>
+              <ul>
+                {block.items.map((item) => (
+                  <li key={item}>
+                    <Check size={16} aria-hidden="true" />
+                    <span>{item}</span>
                   </li>
-                  <li className="flex items-start space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                    <span>{tPhilosophy("approach2")}</span>
-                  </li>
-                  <li className="flex items-start space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                    <span>{tPhilosophy("approach3")}</span>
-                  </li>
-                  <li className="flex items-start space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                    <span>{tPhilosophy("approach4")}</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-2 items-center">
-            <div className="bg-accent/10 rounded-2xl p-6 md:order-2">
-              <div className="space-y-4">
-                <h4 className="font-semibold text-gray-900">
-                  {tPhilosophy("principlesTitle")}
-                </h4>
-                <ul className="space-y-2 text-gray-600">
-                  <li className="flex items-start space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                    <span>{tPhilosophy("principle1")}</span>
-                  </li>
-                  <li className="flex items-start space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                    <span>{tPhilosophy("principle2")}</span>
-                  </li>
-                  <li className="flex items-start space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                    <span>{tPhilosophy("principle3")}</span>
-                  </li>
-                  <li className="flex items-start space-x-2">
-                    <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
-                    <span>{tPhilosophy("principle4")}</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div className="space-y-4 md:order-1">
-              <h3 className="text-2xl font-semibold text-gray-900 flex items-center space-x-2">
-                <Rocket className="h-6 w-6 text-brand" />
-                <span>{tPhilosophy("confidenceTitle")}</span>
-              </h3>
-              <p className="text-gray-600">
-                {tPhilosophy("confidenceDescription")}
-              </p>
-            </div>
-          </div>
-
-          <div className="text-center bg-brand text-white rounded-2xl p-8">
-            <h3 className="text-2xl font-semibold mb-4">
-              {tPhilosophy("ctaTitle")}
-            </h3>
-            <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
-              {tPhilosophy("ctaDescription")}
-            </p>
-            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-              <Link href="/contact" className="button button-primary">
-                {tPhilosophy("ctaButton1")}
-              </Link>
-              <Link href="/contact" className="button button-outline">
-                {tPhilosophy("ctaButton2")}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CTASection() {
-  const tCta = useTranslations("about.aboutCta");
-
-  return (
-    <section className="section bg-brand text-white">
-      <div className="container text-center">
-        <div className="max-w-3xl mx-auto space-y-6">
-          <h2 className="text-3xl font-bold sm:text-4xl">{tCta("title")}</h2>
-          <p className="text-xl text-blue-100">{tCta("subtitle")}</p>
-          <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-            <Link href="/contact" className="button button-primary">
-              {tCta("bookButton")}
-            </Link>
-            <Link href="/contact" className="button button-outline">
-              {tCta("contactButton")}
-            </Link>
-          </div>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
     </section>

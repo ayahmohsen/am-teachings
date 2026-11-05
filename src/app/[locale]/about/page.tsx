@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import AboutPageClient from "./AboutPageClient";
 
 export const metadata: Metadata = {
-  title: "About Aya Mohsen | AM Teachings - Expert English & IELTS Teacher",
+  title: "About Aya Mohsen | AM Teachings",
   description:
-    "Meet Aya Mohsen, licensed English teacher specializing in General English, Spoken English, and IELTS preparation. American Diploma holder with IELTS 8.0 score and TEFL Training Certification.",
+    "Aya Mohsen teaches General English, conversation and IELTS preparation online. IELTS overall score 8.0 and a TEFL Training Certificate.",
   keywords:
-    "Aya Mohsen, English teacher, Teaching specialist, English tutor, language learning",
+    "Aya Mohsen, English teacher, IELTS preparation, English tutor, language learning",
 };
 
 export default function AboutPage() {

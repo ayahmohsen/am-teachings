@@ -47,11 +47,11 @@
     "conversationDescription": "Speak more, with gentle correction as you go."
   },
   "about": {
-    "title": "Meet Aya Mohsen",
-    "description": "English educator specializing in General English, Spoken English, and IELTS preparation. American Diploma holder with IELTS 8.0 score and TEFL Training Certification.",
+    "title": "About Aya Mohsen",
+    "description": "I teach General English, conversation and IELTS preparation online. My own IELTS overall score is 8.0, and I hold a TEFL Training Certificate from Glory Academy and Ain Shams University.",
     "qualifications": {
       "title": "Qualifications",
-      "subtitle": "The training and experience behind my lessons.",
+      "subtitle": "Verified credentials behind my lessons.",
       "americanDiploma": "American Diploma",
       "americanDiplomaInstitution": "High school diploma",
       "ieltsScore": "IELTS 8.0",
@@ -68,7 +68,7 @@
       "focusTag": "Online"
     },
     "experience": {
-      "title": "Teaching Experience",
+      "title": "How we’ll work together",
       "subtitle": "How we’ll work together.",
       "studentsTitle": "Your goals first",
       "studentsDescription": "Tell me what you want to do in English and what feels difficult right now.",
@@ -78,21 +78,21 @@
       "yearsDescription": "Learn from wherever you are, with lessons planned around your goals."
     },
     "philosophy": {
-      "title": "My Teaching Philosophy",
-      "subtitle": "Every student is unique, and so should be their learning journey.",
-      "personalizedTitle": "Personalized Learning Approach",
+      "title": "My teaching philosophy",
+      "subtitle": "Every learner is different, so every plan is too.",
+      "personalizedTitle": "Lessons shaped around you",
       "personalizedDescription": "I believe that effective language learning happens when lessons are tailored to individual needs, interests, and learning styles. That's why I take time to understand each student's goals and create customized lesson plans.",
-      "approachTitle": "My Approach:",
+      "approachTitle": "My approach",
       "approach1": "Assess individual learning style and pace",
       "approach2": "Set clear, achievable goals together",
       "approach3": "Adapt teaching methods to student preferences",
       "approach4": "Provide regular feedback and progress updates",
-      "principlesTitle": "Core Principles:",
+      "principlesTitle": "What I hold to",
       "principle1": "Build confidence through small, achievable wins",
       "principle2": "Make learning enjoyable and relevant to real life",
       "principle3": "Encourage mistakes as learning opportunities",
       "principle4": "Provide consistent support and constructive feedback",
-      "confidenceTitle": "Confidence Through Practice",
+      "confidenceTitle": "Confidence through practice",
       "confidenceDescription": "Language learning is a journey that requires patience, practice, and positive reinforcement. I create a supportive environment where students feel comfortable making mistakes and learning from them.",
       "ctaTitle": "Ready to Start Your Journey?",
       "ctaDescription": "Tell me where you are now and where you’d like to be. We can work out the right lessons together.",
