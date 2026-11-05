@@ -83,25 +83,25 @@ function QualificationsSection() {
     {
       title: t("americanDiploma"),
       institution: t("americanDiplomaInstitution"),
-      year: t("certified"),
+      year: t("diplomaTag"),
       icon: <GraduationCap className="h-8 w-8" />,
     },
     {
       title: t("ieltsScore"),
       institution: t("ieltsInstitution"),
-      year: t("certified"),
+      year: t("ieltsTag"),
       icon: <Trophy className="h-8 w-8" />,
     },
     {
       title: t("teachingLicense"),
       institution: t("teachingLicenseInstitution"),
-      year: t("licensed"),
+      year: "2021",
       icon: <Award className="h-8 w-8" />,
     },
     {
       title: t("specialist"),
       institution: t("specialistInstitution"),
-      year: t("expert"),
+      year: t("focusTag"),
       icon: <BookOpen className="h-8 w-8" />,
     },
   ];

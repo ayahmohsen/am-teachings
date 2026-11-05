@@ -81,7 +81,7 @@ export default function Navbar() {
             className="menu-toggle"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
-            aria-controls="mobile-navigation"
+            aria-controls={open ? "mobile-navigation" : undefined}
             aria-label={open ? copy("closeMenu") : copy("openMenu")}
           >
             {open ? <X size={20} /> : <Menu size={20} />}

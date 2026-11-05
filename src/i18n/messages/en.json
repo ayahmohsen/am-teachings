@@ -50,19 +50,22 @@
     "title": "Meet Aya Mohsen",
     "description": "English educator specializing in General English, Spoken English, and IELTS preparation. American Diploma holder with IELTS 8.0 score and TEFL Training Certification.",
     "qualifications": {
-      "title": "Qualifications & Certifications",
+      "title": "Qualifications",
       "subtitle": "The training and experience behind my lessons.",
       "americanDiploma": "American Diploma",
-      "americanDiplomaInstitution": "American Education System",
-      "ieltsScore": "IELTS Score 8.0",
-      "ieltsInstitution": "British Council",
-      "teachingLicense": "TEFL Training Certification",
-      "teachingLicenseInstitution": "Professional Development",
-      "specialist": "English Teaching Specialist",
-      "specialistInstitution": "General, Spoken & IELTS",
+      "americanDiplomaInstitution": "High school diploma",
+      "ieltsScore": "IELTS 8.0",
+      "ieltsInstitution": "Overall band score",
+      "teachingLicense": "TEFL Training Certificate",
+      "teachingLicenseInstitution": "Glory Academy · Ain Shams University",
+      "specialist": "What I teach",
+      "specialistInstitution": "General English, conversation and IELTS",
       "certified": "Certified",
       "licensed": "TEFL Certified",
-      "expert": "Expert"
+      "expert": "Expert",
+      "diplomaTag": "High school",
+      "ieltsTag": "Overall",
+      "focusTag": "Online"
     },
     "experience": {
       "title": "Teaching Experience",
@@ -189,8 +192,8 @@
     "generalEnglish": "General English",
     "spokenEnglish": "Spoken English",
     "ieltsPreparation": "IELTS Preparation",
-    "contactMe": "Contact Me",
-    "contactMeNow": "Contact Me Now",
+    "contactMe": "Contact me",
+    "contactMeNow": "Contact me now",
     "contactFor": "Contact for {level}",
     "duration": "Duration",
     "whatYoullLearn": "What you’ll learn",
@@ -235,7 +238,7 @@
     "intermediateDuration": "4-8 months",
     "advancedTitle": "Advanced English",
     "advancedSubtitle": "C1-C2 Level • Mastery & Fluency",
-    "advancedDescription": "Achieve near-native fluency and master complex language structures. Ideal for professional and academic purposes.",
+    "advancedDescription": "Refine complex structures, idioms and nuance for professional and academic English.",
     "advancedFeatures": [
       "Advanced grammar and complex structures",
       "Sophisticated vocabulary and nuanced expressions",
@@ -252,7 +255,7 @@
     ],
     "advancedDuration": "6-12 months",
     "ielts": {
-      "title": "IELTS Preparation Program",
+      "title": "IELTS preparation",
       "description": "Focused practice for listening, reading, writing and speaking, with feedback to guide your preparation.",
       "score": "Band 8.0",
       "scoreLabel": "IELTS Score",
@@ -275,7 +278,7 @@
         "Vocabulary building"
       ],
       "writingTitle": "IELTS Writing",
-      "writingDescription": "Learn to write compelling essays and reports that score high bands.",
+      "writingDescription": "Plan and write clear, well-organised Task 1 and Task 2 responses.",
       "writingSkills": [
         "Task achievement",
         "Coherence and cohesion",
@@ -291,7 +294,7 @@
         "Exam strategies"
       ],
       "successStories": "IELTS Success Stories",
-      "programIncludes": "IELTS Program Includes:",
+      "programIncludes": "The IELTS course includes",
       "programFeatures": [
         "Full-length practice tests",
         "Detailed feedback and scoring",
@@ -303,8 +306,8 @@
       "contactForIelts": "Contact for IELTS Prep"
     },
     "specialized": {
-      "title": "Specialized Programs",
-      "subtitle": "Targeted programs designed for specific goals and professional needs.",
+      "title": "Specialised programmes",
+      "subtitle": "Focused lessons for particular goals at work, at university and in conversation.",
       "businessTitle": "Business English",
       "businessDescription": "Professional communication for the workplace",
       "businessFeatures": [
@@ -418,7 +421,8 @@
     "footerHeading": "Footer",
     "brandName": "AM Teachings",
     "brandTagline": "English & IELTS lessons",
-    "availableSchedule": "Available 7 days a week"
+    "availableSchedule": "Available 7 days a week",
+    "telegram": "Telegram"
   },
   "ui": {
     "openMainMenu": "Open main menu",

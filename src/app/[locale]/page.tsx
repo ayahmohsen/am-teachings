@@ -13,9 +13,15 @@ export const metadata: Metadata = {
 
 export default async function Home() {
   const reviews = await client.fetch<
-    { name: string; quote_en: string; quote_ar: string; rating: number }[]
+    {
+      name: string;
+      quote_en: string;
+      quote_ar: string;
+      rating: number;
+      role?: string;
+    }[]
   >(
-    '*[_type == "testimonial" && approved == true] | order(approvedAt desc) {name, quote_en, quote_ar, rating}',
+    '*[_type == "testimonial" && approved == true] | order(approvedAt desc) {name, quote_en, quote_ar, rating, role}',
     {},
     { next: { revalidate: 60 } }
   );
@@ -34,6 +40,7 @@ export default async function Home() {
           r.quote_en &&
           r.quote_ar &&
           r.rating === 5 &&
+          !/parent/i.test(r.role ?? "") &&
           r.quote_en.length >= 60 &&
           r.quote_en.length <= 170
       ) ??
@@ -62,7 +69,7 @@ export default async function Home() {
         }}
       />
       <HomePageClient proof={proof} />
-      <TestimonialsSection />
+      <TestimonialsSection excludeLead={proof.featured?.name} />
       <CTASection />
     </>
   );

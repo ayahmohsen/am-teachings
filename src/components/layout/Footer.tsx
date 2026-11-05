@@ -49,7 +49,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Telegram · <bdi>@{CONTACT_INFO.TELEGRAM_DISPLAY}</bdi>
+                {t("telegram")} · <bdi>@{CONTACT_INFO.TELEGRAM_DISPLAY}</bdi>
               </a>
               <span>{t("onlineLessons")}</span>
             </div>

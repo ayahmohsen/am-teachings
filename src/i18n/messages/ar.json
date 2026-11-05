@@ -50,19 +50,22 @@
     "title": "تعرف على آية محسن",
     "description": "مدرسة إنجليزية متخصصة في الإنجليزية العامة والمحادثة وإعداد الآيلتس. حاصلة على دبلوم أمريكي ودرجة 8.0 في الآيلتس وشهادة تدريب TEFL.",
     "qualifications": {
-      "title": "المؤهلات والشهادات",
+      "title": "المؤهلات",
       "subtitle": "التدريب والخبرة وراء دروسي.",
       "americanDiploma": "دبلوم أمريكي",
-      "americanDiplomaInstitution": "النظام التعليمي الأمريكي",
-      "ieltsScore": "درجة آيلتس 8.0",
-      "ieltsInstitution": "المجلس الثقافي البريطاني",
+      "americanDiplomaInstitution": "شهادة الثانوية",
+      "ieltsScore": "آيلتس 8.0",
+      "ieltsInstitution": "الدرجة الكلية",
       "teachingLicense": "شهادة تدريب TEFL",
-      "teachingLicenseInstitution": "التطوير المهني",
-      "specialist": "متخصصة في تدريس الإنجليزية",
-      "specialistInstitution": "عامة، محادثة، وآيلتس",
+      "teachingLicenseInstitution": "Glory Academy · جامعة عين شمس",
+      "specialist": "ما أدرّسه",
+      "specialistInstitution": "الإنجليزية العامة والمحادثة والآيلتس",
       "certified": "معتمدة",
       "licensed": "معتمد TEFL",
-      "expert": "خبيرة"
+      "expert": "خبيرة",
+      "diplomaTag": "الثانوية",
+      "ieltsTag": "الكلية",
+      "focusTag": "عبر الإنترنت"
     },
     "experience": {
       "title": "الخبرة التدريسية",
@@ -275,7 +278,7 @@
         "بناء المفردات"
       ],
       "writingTitle": "كتابة الآيلتس",
-      "writingDescription": "تعلم كتابة مقالات وتقارير مقنعة تحصل على درجات عالية.",
+      "writingDescription": "خطّط واكتب إجابات واضحة ومنظّمة للمهمتين الأولى والثانية.",
       "writingSkills": [
         "تحقيق متطلبات المهمة",
         "الاتساق والترابط",
@@ -303,8 +306,8 @@
       "contactForIelts": "تواصل لإعداد الآيلتس"
     },
     "specialized": {
-      "title": "البرامج المتخصصة",
-      "subtitle": "برامج مستهدفة مصممة لأهداف واحتياجات مهنية محددة.",
+      "title": "برامج متخصصة",
+      "subtitle": "دروس مركّزة لأهداف محددة في العمل والجامعة والمحادثة.",
       "businessTitle": "الإنجليزية التجارية",
       "businessDescription": "التواصل المهني لمكان العمل",
       "businessFeatures": [
@@ -418,7 +421,8 @@
     "footerHeading": "تذييل الصفحة",
     "brandName": "AM Teachings",
     "brandTagline": "دروس الإنجليزية والآيلتس",
-    "availableSchedule": "متاح 7 أيام في الأسبوع"
+    "availableSchedule": "متاح 7 أيام في الأسبوع",
+    "telegram": "تيليجرام"
   },
   "ui": {
     "openMainMenu": "فتح القائمة الرئيسية",

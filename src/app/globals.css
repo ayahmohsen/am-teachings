@@ -35,7 +35,8 @@
   --color-gray-700: var(--gray-700);
   --color-gray-800: var(--gray-800);
   --color-gray-900: var(--gray-900);
-  --font-sans: "Avenir Next", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-sans:
+    "Avenir Next", var(--font-latin-sans), "Segoe UI", Tahoma, Arial, sans-serif;
   --font-mono: "SF Mono", Consolas, monospace;
 }
 html {
@@ -321,7 +322,7 @@ summary {
   color: var(--gray-500);
 }
 .hero-title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, var(--font-latin-serif), "Times New Roman", serif;
   font-size: clamp(3rem, 4.6vw, 4.25rem);
   font-weight: 400;
   letter-spacing: -0.055em;
@@ -411,7 +412,7 @@ summary {
   text-transform: uppercase;
 }
 .lesson-title {
-  font-family: Georgia, serif;
+  font-family: Georgia, var(--font-latin-serif), serif;
   font-size: 23px;
   line-height: 1.3;
   letter-spacing: -0.03em;
@@ -425,7 +426,7 @@ summary {
   margin-top: 0.5rem;
 }
 .lesson-sentence {
-  font-family: Georgia, serif;
+  font-family: Georgia, var(--font-latin-serif), serif;
   font-size: 29px;
   line-height: 1.5;
   letter-spacing: -0.03em;
@@ -464,7 +465,7 @@ summary {
   margin-top: 1.5rem;
 }
 .lesson-signoff span:last-child {
-  font-family: Georgia, serif;
+  font-family: Georgia, var(--font-latin-serif), serif;
   font-size: 13px;
   font-style: italic;
   color: var(--brand-primary);
@@ -720,7 +721,7 @@ summary {
   padding-block: 3rem 2.5rem;
 }
 .services-intro h1 {
-  font-family: Georgia, serif;
+  font-family: Georgia, var(--font-latin-serif), serif;
   font-size: clamp(2.5rem, 4vw, 3.5rem);
   letter-spacing: -0.045em;
   line-height: 1.15;
@@ -1305,13 +1306,13 @@ summary {
   margin-bottom: 1.5rem;
 }
 .teacher-card-mark span {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, var(--font-latin-serif), "Times New Roman", serif;
   font-style: italic;
   font-size: 34px;
   letter-spacing: -0.04em;
 }
 .teacher-card-name {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, var(--font-latin-serif), "Times New Roman", serif;
   font-size: 30px;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -1343,7 +1344,7 @@ summary {
   text-align: end;
 }
 .meet-title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, var(--font-latin-serif), "Times New Roman", serif;
   font-size: clamp(2.4rem, 4vw, 3.25rem);
   font-weight: 400;
   letter-spacing: -0.045em;
@@ -1403,7 +1404,7 @@ summary {
 .teacher-byline .monogram {
   width: 44px;
   height: 44px;
-  font-family: Georgia, serif;
+  font-family: Georgia, var(--font-latin-serif), serif;
   font-style: italic;
   font-size: 17px;
   font-weight: 400;
@@ -1487,7 +1488,7 @@ summary {
 }
 .review-quote {
   margin-top: 1rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, var(--font-latin-serif), "Times New Roman", serif;
   font-size: 17px;
   line-height: 1.6;
   color: var(--gray-800);
@@ -1691,7 +1692,7 @@ summary {
   box-shadow: 0 10px 30px #213b5b0d;
 }
 .level-help-title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, var(--font-latin-serif), "Times New Roman", serif;
   font-size: 24px;
   line-height: 1.25;
   letter-spacing: -0.03em;
@@ -1759,7 +1760,7 @@ summary {
   margin-bottom: 0.9rem;
 }
 .lesson-attempt del {
-  font-family: Georgia, serif;
+  font-family: Georgia, var(--font-latin-serif), serif;
   font-size: 20px;
   color: var(--gray-500);
   text-decoration-color: #c26a6a;
@@ -2021,7 +2022,7 @@ summary {
 }
 .teacher-card-note {
   margin-top: 1.5rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, var(--font-latin-serif), "Times New Roman", serif;
   font-style: italic;
   font-size: 18px;
   line-height: 1.55;
@@ -2037,7 +2038,7 @@ summary {
   margin-top: 0.75rem;
   width: fit-content;
   margin-inline-start: auto;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, var(--font-latin-serif), "Times New Roman", serif;
   font-style: italic;
   font-size: 26px;
   line-height: 1;
@@ -2062,7 +2063,7 @@ summary {
 .note-example {
   display: block;
   margin-top: 0.35rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, var(--font-latin-serif), "Times New Roman", serif;
   font-style: italic;
   font-size: 16px;
   color: var(--gray-900);
@@ -2691,5 +2692,53 @@ summary {
   }
   [dir="rtl"] .teacher-card-sign {
     font-size: 26px;
+  }
+}
+
+/* Readability floor for real text, Arabic headings, tablet order */
+.brand-tagline,
+.nav-contact,
+.hero-testimonial figcaption,
+.course-duration,
+.course-body .text-link,
+.contact-band-actions .text-link,
+.ielts-module ul,
+.specialized-course ul {
+  font-size: 13px;
+}
+.nav-contact {
+  font-size: 14px;
+}
+.contact-band-actions .text-link,
+.course-body .text-link {
+  font-size: 14px;
+}
+.path-number,
+.step-number {
+  color: var(--gray-500);
+}
+[dir="rtl"] .eyebrow {
+  font-size: 14px;
+}
+[dir="rtl"] .lesson-subject,
+[dir="rtl"] .hero-testimonial figcaption,
+[dir="rtl"] .review-role,
+[dir="rtl"] .footer-links,
+[dir="rtl"] .footer-contact {
+  font-size: 15px;
+}
+[dir="rtl"] .section-title {
+  line-height: 1.45;
+}
+.contact-band-actions {
+  align-items: flex-end;
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .meet-copy {
+    order: 1;
+  }
+  .teacher-card {
+    order: 2;
+    max-width: 520px;
   }
 }

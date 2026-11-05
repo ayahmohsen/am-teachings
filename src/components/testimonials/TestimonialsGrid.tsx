@@ -199,10 +199,12 @@ export default function TestimonialsGrid({
   testimonials,
   locale,
   initialCount = 3,
+  excludeLead,
 }: {
   testimonials: Testimonial[];
   locale: string;
   initialCount?: number;
+  excludeLead?: string;
 }) {
   const t = useTranslations("testimonials");
   const copy = useTranslations("refinement");
@@ -215,7 +217,11 @@ export default function TestimonialsGrid({
     const lengthOf = (r: Testimonial) =>
       (locale === "ar" ? r.quote_ar : r.quote_en)?.length ?? 0;
     const lead = testimonials.findIndex(
-      (r) => r.rating === 5 && lengthOf(r) >= 80 && lengthOf(r) <= 200
+      (r) =>
+        r.rating === 5 &&
+        r.name !== excludeLead &&
+        lengthOf(r) >= 80 &&
+        lengthOf(r) <= 200
     );
     if (lead <= 0) return testimonials;
     return [

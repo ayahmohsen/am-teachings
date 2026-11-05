@@ -4,7 +4,12 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
-import { Amiri, Noto_Naskh_Arabic } from "next/font/google";
+import {
+  Amiri,
+  Noto_Naskh_Arabic,
+  Nunito_Sans,
+  Source_Serif_4,
+} from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 // import SplashOverlay from '@/components/ui/SplashOverlay';
@@ -22,6 +27,20 @@ const arabicText = Noto_Naskh_Arabic({
   weight: ["400", "500"],
   display: "swap",
   variable: "--font-arabic-text",
+});
+
+// Bundled Latin fallbacks so devices without Avenir Next or Georgia
+// (Android, many Windows setups) keep a close match to the intended type.
+const latinSans = Nunito_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-latin-sans",
+});
+const latinSerif = Source_Serif_4({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-latin-serif",
 });
 
 export const metadata: Metadata = {
@@ -85,11 +104,15 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={
+      className={[
+        latinSans.variable,
+        latinSerif.variable,
         locale === "ar"
           ? `${arabicDisplay.variable} ${arabicText.variable}`
-          : undefined
-      }
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       <body className="antialiased">
         <NextIntlClientProvider messages={messages}>

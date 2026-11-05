@@ -21,10 +21,13 @@ interface SanityTestimonial {
 
 interface TestimonialsListProps {
   locale?: string;
+  /** Name of a review already featured elsewhere, kept out of the lead slot. */
+  excludeLead?: string;
 }
 
 export default async function TestimonialsList({
   locale = "en",
+  excludeLead,
 }: TestimonialsListProps) {
   const testimonials: SanityTestimonial[] = await client.fetch(
     approvedTestimonialsQuery,
@@ -55,6 +58,7 @@ export default async function TestimonialsList({
       testimonials={transformedTestimonials}
       locale={locale}
       initialCount={3}
+      excludeLead={excludeLead}
     />
   );
 }

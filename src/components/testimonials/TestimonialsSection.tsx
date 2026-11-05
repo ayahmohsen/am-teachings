@@ -2,7 +2,11 @@ import { Suspense } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import TestimonialsList from "@/components/testimonials/TestimonialsList";
 
-export default function TestimonialsSection() {
+export default function TestimonialsSection({
+  excludeLead,
+}: {
+  excludeLead?: string;
+}) {
   const tTestimonials = useTranslations("testimonials");
   const locale = useLocale();
   const t = useTranslations("refinement");
@@ -26,7 +30,7 @@ export default function TestimonialsSection() {
         <Suspense
           fallback={<p className="reviews-loading">{t("loadingReviews")}</p>}
         >
-          <TestimonialsList locale={locale} />
+          <TestimonialsList locale={locale} excludeLead={excludeLead} />
         </Suspense>
       </div>
     </section>
