@@ -359,7 +359,7 @@ function LessonPreview({
             )}
           </blockquote>
           <figcaption>
-            <span>{proof.featured.name}</span>
+            <bdi>{proof.featured.name}</bdi>
             <a href="#student-stories">
               {t("readStories")}
               <ArrowRight

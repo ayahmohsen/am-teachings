@@ -77,7 +77,9 @@ function ReviewMeta({
     <div className="review-person">
       <Avatar testimonial={testimonial} size={40} />
       <div>
-        <p className="review-name">{testimonial.name}</p>
+        <p className="review-name">
+          <bdi>{testimonial.name}</bdi>
+        </p>
         {(role || score) && (
           <p className="review-role">
             {role && <bdi>{role}</bdi>}
@@ -129,7 +131,12 @@ function TestimonialCard({
         {quoted(quote, locale, testimonial.name)}
       </blockquote>
       {isClamped && (
-        <button type="button" onClick={onExpand} className="review-more">
+        <button
+          type="button"
+          onClick={onExpand}
+          className="review-more"
+          aria-haspopup="dialog"
+        >
           {tTestimonials("readMore")}
           <span className="sr-only">: {testimonial.name}</span>
         </button>

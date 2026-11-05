@@ -7,6 +7,7 @@ import "../globals.css";
 import {
   Amiri,
   Noto_Naskh_Arabic,
+  Noto_Sans_Arabic,
   Nunito_Sans,
   Source_Serif_4,
 } from "next/font/google";
@@ -27,6 +28,13 @@ const arabicText = Noto_Naskh_Arabic({
   weight: ["400", "500"],
   display: "swap",
   variable: "--font-arabic-text",
+});
+
+const arabicSans = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-arabic-sans",
 });
 
 // Bundled Latin fallbacks so devices without Avenir Next or Georgia
@@ -108,7 +116,7 @@ export default async function LocaleLayout({
         latinSans.variable,
         latinSerif.variable,
         locale === "ar"
-          ? `${arabicDisplay.variable} ${arabicText.variable}`
+          ? `${arabicDisplay.variable} ${arabicText.variable} ${arabicSans.variable}`
           : "",
       ]
         .filter(Boolean)

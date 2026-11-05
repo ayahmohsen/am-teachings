@@ -2730,8 +2730,10 @@ summary {
 [dir="rtl"] .section-title {
   line-height: 1.45;
 }
-.contact-band-actions {
-  align-items: flex-end;
+@media (min-width: 641px) {
+  .contact-band-actions {
+    align-items: flex-end;
+  }
 }
 @media (min-width: 641px) and (max-width: 900px) {
   .meet-copy {
@@ -2891,4 +2893,126 @@ summary {
   .philosophy-grid {
     gap: 2rem;
   }
+}
+
+/* Arabic body typeface and sizes */
+html[dir="rtl"] body {
+  font-family:
+    var(--font-arabic-sans), "Avenir Next", var(--font-latin-sans), "Segoe UI",
+    Tahoma, Arial, sans-serif;
+}
+[dir="rtl"] .learning-path p,
+[dir="rtl"] .specialized-course ul,
+[dir="rtl"] .course ul,
+[dir="rtl"] .course-overview p,
+[dir="rtl"] .teacher-note,
+[dir="rtl"] .philosophy-block li {
+  font-size: 16px;
+}
+[dir="rtl"] .path-link,
+[dir="rtl"] .hero-note,
+[dir="rtl"] .course-duration,
+[dir="rtl"] .ielts-module ul,
+[dir="rtl"] .ielts-module p,
+[dir="rtl"] .lesson-prompt,
+[dir="rtl"] .hero-proof span,
+[dir="rtl"] .qual-item p {
+  font-size: 15px;
+}
+[dir="rtl"] .approach-steps p,
+[dir="rtl"] .review-progress,
+[dir="rtl"] .level-help-inline {
+  font-size: 16px;
+}
+[dir="rtl"] .approach-heading {
+  font-size: 15px;
+}
+
+/* Tablet: identity card between introduction and steps, full width */
+@media (min-width: 641px) and (max-width: 900px) {
+  .meet-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .meet-copy {
+    display: contents;
+  }
+  .meet-copy .eyebrow {
+    order: 1;
+  }
+  .meet-title {
+    order: 2;
+  }
+  .meet-intro {
+    order: 3;
+    max-width: none;
+  }
+  .teacher-card {
+    order: 4;
+    max-width: none;
+    margin-top: 1.5rem;
+  }
+  .approach-heading {
+    order: 5;
+  }
+  .meet-copy .approach-steps {
+    order: 6;
+  }
+  .meet-actions {
+    order: 7;
+  }
+  .teacher-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .teacher-facts li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    border-bottom: 0;
+  }
+  .teacher-facts span {
+    text-align: start;
+  }
+}
+
+/* Services: IELTS and specialised programmes at tablet widths */
+@media (max-width: 900px) {
+  .ielts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .specialized-grid {
+    grid-template-columns: 1fr;
+  }
+  .specialized-course {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .specialized-course > .path-number,
+  .specialized-course > h3,
+  .specialized-course > p {
+    grid-column: 1;
+  }
+  .specialized-course > ul {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+  }
+  .specialized-course .text-link {
+    grid-column: 1;
+    margin-top: 1rem;
+  }
+}
+
+/* About steps lead */
+.about-steps-lead {
+  margin-top: 0.75rem;
+  max-width: 360px;
 }

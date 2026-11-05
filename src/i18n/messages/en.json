@@ -51,7 +51,7 @@
     "description": "I teach General English, conversation and IELTS preparation online. My own IELTS overall score is 8.0, and I hold a TEFL Training Certificate from Glory Academy and Ain Shams University.",
     "qualifications": {
       "title": "Qualifications",
-      "subtitle": "Verified credentials behind my lessons.",
+      "subtitle": "The training behind my lessons.",
       "americanDiploma": "American Diploma",
       "americanDiplomaInstitution": "High school diploma",
       "ieltsScore": "IELTS 8.0",
@@ -69,7 +69,7 @@
     },
     "experience": {
       "title": "How we’ll work together",
-      "subtitle": "How we’ll work together.",
+      "subtitle": "What you can expect from every lesson.",
       "studentsTitle": "Your goals first",
       "studentsDescription": "Tell me what you want to do in English and what feels difficult right now.",
       "successTitle": "Practice with purpose",
@@ -81,7 +81,7 @@
       "title": "My teaching philosophy",
       "subtitle": "Every learner is different, so every plan is too.",
       "personalizedTitle": "Lessons shaped around you",
-      "personalizedDescription": "I believe that effective language learning happens when lessons are tailored to individual needs, interests, and learning styles. That's why I take time to understand each student's goals and create customized lesson plans.",
+      "personalizedDescription": "Before we plan anything, I ask what you need English for: a job interview, your studies, an exam or simply talking with people. Then we build each lesson around that, at a pace that works for you.",
       "approachTitle": "My approach",
       "approach1": "Assess individual learning style and pace",
       "approach2": "Set clear, achievable goals together",
@@ -93,7 +93,7 @@
       "principle3": "Encourage mistakes as learning opportunities",
       "principle4": "Provide consistent support and constructive feedback",
       "confidenceTitle": "Confidence through practice",
-      "confidenceDescription": "Language learning is a journey that requires patience, practice, and positive reinforcement. I create a supportive environment where students feel comfortable making mistakes and learning from them.",
+      "confidenceDescription": "You learn to speak by speaking, so we practise a lot, and mistakes are part of it. When something isn’t right, I show you the fix and explain why, so it sticks.",
       "ctaTitle": "Ready to Start Your Journey?",
       "ctaDescription": "Tell me where you are now and where you’d like to be. We can work out the right lessons together.",
       "ctaButton1": "Discuss your learning goals",
@@ -192,9 +192,9 @@
     "generalEnglish": "General English",
     "spokenEnglish": "Spoken English",
     "ieltsPreparation": "IELTS Preparation",
-    "contactMe": "Contact me",
+    "contactMe": "Ask about this programme",
     "contactMeNow": "Contact me now",
-    "contactFor": "Contact for {level}",
+    "contactFor": "Ask about {level}",
     "duration": "Duration",
     "whatYoullLearn": "What you’ll learn",
     "learningOutcomes": "By the end, you can",
@@ -303,7 +303,7 @@
         "Writing samples and model answers",
         "Ongoing support until test day"
       ],
-      "contactForIelts": "Contact for IELTS Prep"
+      "contactForIelts": "Ask about IELTS preparation"
     },
     "specialized": {
       "title": "Specialised programmes",

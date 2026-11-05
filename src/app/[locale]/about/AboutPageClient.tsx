@@ -121,9 +121,12 @@ function ExperienceSection() {
       aria-labelledby="experience-title"
     >
       <div className="container about-steps-grid">
-        <h2 id="experience-title" className="section-title">
-          {t("title")}
-        </h2>
+        <div>
+          <h2 id="experience-title" className="section-title">
+            {t("title")}
+          </h2>
+          <p className="lead about-steps-lead">{t("subtitle")}</p>
+        </div>
         <ol className="approach-steps">
           {steps.map(([title, description], i) => (
             <li key={title}>
