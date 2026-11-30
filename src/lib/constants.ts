@@ -7,7 +7,7 @@ export const CONTACT_INFO = {
   /**
    * Primary email address for Aya Mohsen
    */
-  EMAIL: "ayamohsen57@gmail.com" as const,
+  EMAIL: "ayamohsen97@gmail.com" as const,
 
   /**
    * Telegram username
